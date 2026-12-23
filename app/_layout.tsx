@@ -123,6 +123,7 @@ function RootLayoutNav() {
         >
         <Stack
           screenOptions={{
+            contentStyle: { backgroundColor: Platform.OS === 'web' ? '#08120F' : colors.bg },
             headerStyle: { backgroundColor: colors.surface },
             headerTintColor: colors.text,
             headerShadowVisible: false,

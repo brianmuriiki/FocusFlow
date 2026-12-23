@@ -1,6 +1,6 @@
 import { Slot, Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppTheme } from '@/src/features/settings/appTheme';
@@ -18,7 +18,7 @@ const symbols = {
 export default function TabLayout() {
   const { isDark } = useAppTheme();
   const insets = useSafeAreaInsets();
-  if (Platform.OS === 'web') return <Slot />;
+  if (Platform.OS === 'web') return <View style={{ flex: 1, backgroundColor: '#08120F' }}><Slot /></View>;
   const bg = isDark ? '#111814' : '#F5F8F6';
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: bg }}>
