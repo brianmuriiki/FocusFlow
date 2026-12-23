@@ -1,0 +1,25 @@
+name: Publish Android release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release files
+        uses: actions/checkout@v4
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            releases/FocusFlow-preview.apk \
+            --title "FocusFlow ${GITHUB_REF_NAME#v}" \
+            --notes "Android APK for FocusFlow ${GITHUB_REF_NAME#v}. Install it on an Android phone to get started."
