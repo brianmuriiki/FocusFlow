@@ -15,19 +15,19 @@ export default function DownloadLandingPage() {
 
   return (
     <ScrollView style={styles.page} contentContainerStyle={styles.pageContent}>
-      <View style={[styles.shell, compact && styles.shellCompact]}>
-        <View style={styles.nav}>
+      <View nativeID="ff-shell" style={[styles.shell, compact && styles.shellCompact]}>
+        <View nativeID="ff-nav" style={styles.nav}>
           <BrandMark />
           <Link href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" style={styles.repoLink}>
             <Text style={styles.repoLinkText}>Explore the project  ↗</Text>
           </Link>
         </View>
 
-        <View style={[styles.hero, compact && styles.heroCompact]}>
+        <View nativeID="ff-hero" style={[styles.hero, compact && styles.heroCompact]}>
           <View style={styles.heroGlow} />
-          <View style={styles.heroCopy}>
+          <View nativeID="ff-hero-copy" style={styles.heroCopy}>
             <View style={styles.eyebrowPill}><View style={styles.liveDot} /><Text style={styles.eyebrow}>YOUR DAY, IN BETTER FLOW</Text></View>
-            <Text style={[styles.heroTitle, compact && styles.heroTitleCompact]}>Make space for{ '\n' }what matters.</Text>
+            <Text nativeID="ff-hero-title" style={[styles.heroTitle, compact && styles.heroTitleCompact]}>Make space for{ '\n' }what matters.</Text>
             <Text style={styles.heroBody}>One considered workspace for focus, wellbeing, and steady progress. Designed to help you do meaningful work and still feel good at the end of the day.</Text>
             <View style={styles.heroActions}>
               <Link href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" download="FocusFlow-preview.apk" style={styles.downloadButton}>
@@ -39,14 +39,14 @@ export default function DownloadLandingPage() {
               </Link>
               <Text style={styles.compatibility}>Free to download · ARM Android phones</Text>
             </View>
-            <View style={styles.proofRow}>
+            <View nativeID="ff-proof-row" style={styles.proofRow}>
               <Proof icon="◉" title="Private by design" detail="Your records stay on your phone" />
               <View style={styles.proofDivider} />
               <Proof icon="✦" title="AI included" detail="No personal API key required" />
             </View>
           </View>
 
-          <View style={[styles.visualWrap, compact && styles.visualWrapCompact]}>
+          <View nativeID="ff-visual-wrap" style={[styles.visualWrap, compact && styles.visualWrapCompact]}>
             <View style={styles.orbit} />
             <View style={[styles.orbit, styles.orbitInner]} />
             <View style={styles.floatCardTop}>
@@ -81,14 +81,14 @@ export default function DownloadLandingPage() {
           </View>
         </View>
 
-        <View style={styles.featureSection}>
-          <View style={[styles.sectionHeading, compact && styles.sectionHeadingCompact]}>
+        <View nativeID="ff-feature-section" style={styles.featureSection}>
+          <View nativeID="ff-section-heading" style={[styles.sectionHeading, compact && styles.sectionHeadingCompact]}>
             <View><Text style={styles.sectionEyebrow}>ONE APP. A MORE GROUNDED DAY.</Text><Text style={styles.sectionTitle}>The tools to move forward.{ '\n' }The space to do it well.</Text></View>
             <Text style={styles.sectionIntro}>Thoughtfully connected parts of life, all in one place. Choose what matters to you and make it your own.</Text>
           </View>
-          <View style={[styles.featureGrid, compact && styles.featureGridCompact]}>
+          <View nativeID="ff-feature-grid" style={[styles.featureGrid, compact && styles.featureGridCompact]}>
             {features.map((feature) => (
-              <View key={feature.number} style={[styles.featureCard, compact && styles.featureCardCompact]}>
+              <View key={feature.number} nativeID={`ff-feature-${feature.number}`} style={[styles.featureCard, compact && styles.featureCardCompact]}>
                 <View style={styles.featureTop}><Text style={styles.featureIcon}>{feature.icon}</Text><Text style={styles.featureNumber}>{feature.number}</Text></View>
                 <Text style={styles.featureTitle}>{feature.title}</Text>
                 <Text style={styles.featureBody}>{feature.body}</Text>
@@ -97,13 +97,13 @@ export default function DownloadLandingPage() {
           </View>
         </View>
 
-        <View style={[styles.privacyBand, compact && styles.privacyBandCompact]}>
+        <View nativeID="ff-privacy" style={[styles.privacyBand, compact && styles.privacyBandCompact]}>
           <View style={styles.privacyMark}><Text style={styles.privacyMarkText}>◉</Text></View>
-          <View style={styles.privacyCopy}><Text style={styles.privacyTitle}>Your goals are personal. Your data should be, too.</Text><Text style={styles.privacyBody}>FocusFlow keeps your tasks, routines, and wellness records on your device. No account setup. No data-selling. Just your own workspace.</Text></View>
+          <View nativeID="ff-privacy-copy" style={styles.privacyCopy}><Text style={styles.privacyTitle}>Your goals are personal. Your data should be, too.</Text><Text style={styles.privacyBody}>FocusFlow keeps your tasks, routines, and wellness records on your device. No account setup. No data-selling. Just your own workspace.</Text></View>
           <Link href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" download="FocusFlow-preview.apk" style={styles.privacyCta}><Text style={styles.privacyCtaText}>Get FocusFlow  →</Text></Link>
         </View>
 
-        <View style={[styles.footer, compact && styles.footerCompact]}>
+        <View nativeID="ff-footer" style={[styles.footer, compact && styles.footerCompact]}>
           <BrandMark />
           <Text style={styles.footerCopy}>Plan better. Work smarter. Live healthier.</Text>
           <Text style={styles.footerCopyright}>© 2026 FocusFlow</Text>

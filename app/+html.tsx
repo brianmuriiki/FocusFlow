@@ -37,4 +37,34 @@ body {
   background-color: #08120f;
   color-scheme: dark;
 }
+
+@media (max-width: 760px) {
+  #ff-shell { padding-left: 18px !important; padding-right: 18px !important; }
+  #ff-nav { height: 68px !important; }
+  #ff-hero {
+    min-height: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    border-radius: 22px !important;
+  }
+  #ff-hero-copy { padding-top: 36px !important; padding-bottom: 24px !important; }
+  #ff-hero-title { font-size: 43px !important; line-height: 49px !important; letter-spacing: -1.7px !important; }
+  #ff-proof-row { flex-wrap: wrap !important; row-gap: 12px !important; }
+  #ff-visual-wrap { width: 100% !important; min-height: 560px !important; flex: none !important; }
+  #ff-feature-section { padding-top: 58px !important; padding-bottom: 50px !important; }
+  #ff-section-heading { flex-direction: column !important; align-items: stretch !important; gap: 14px !important; }
+  #ff-feature-grid { flex-wrap: wrap !important; }
+  #ff-feature-grid > * { flex-basis: 100% !important; }
+  #ff-privacy { flex-wrap: wrap !important; padding-left: 20px !important; padding-right: 20px !important; }
+  #ff-privacy-copy { min-width: 0 !important; }
+  #ff-footer { flex-wrap: wrap !important; padding-top: 20px !important; padding-bottom: 20px !important; }
+}
+
+@media (max-width: 400px) {
+  #ff-hero { padding-left: 16px !important; padding-right: 16px !important; }
+  #ff-hero-title { font-size: 39px !important; line-height: 45px !important; }
+  #ff-visual-wrap { min-height: 520px !important; }
+}
 }`;
