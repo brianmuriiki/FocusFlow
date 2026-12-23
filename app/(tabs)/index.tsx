@@ -1,6 +1,6 @@
 import { Link, router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { getAnalyticsSummary } from '@/src/features/analytics/analyticsRepository';
 import { listGoals, Goal } from '@/src/features/goals/goalRepository';
 import { listUpcomingTasks, Task } from '@/src/features/tasks/taskRepository';
@@ -10,10 +10,16 @@ import { useThemeColors } from '@/src/features/settings/appTheme';
 import { AppCard, BrandLockup, ProgressBar, SectionHeader } from '@/src/components/common/AppUI';
 import { formatDuration, formatWeight } from '@/src/utils/units';
 import { formatShortDate, getGreeting } from '@/src/utils/date';
+import DownloadLandingPage from '@/src/components/common/DownloadLandingPage';
 
 type Summary = Awaited<ReturnType<typeof getAnalyticsSummary>>;
 
 export default function HomeScreen() {
+  if (Platform.OS === 'web') return <DownloadLandingPage />;
+  return <DashboardHomeScreen />;
+}
+
+function DashboardHomeScreen() {
   const c = useThemeColors();
   const [summary, setSummary] = useState<Summary | null>(null);
   const [displayName, setDisplayName] = useState('');
