@@ -83,10 +83,10 @@ export async function setBiometricUnlockEnabled(enabled: boolean) {
 }
 
 export async function authenticateWithBiometrics() {
-  const settings = await getLocalSecuritySettings();
-  if (!settings.pinEnabled || !settings.biometricEnabled || !settings.available) return false;
-  const method = settings.method === 'fingerprint' ? 'fingerprint' : settings.method === 'face' ? 'face' : 'biometrics';
   try {
+    const settings = await getLocalSecuritySettings();
+    if (!settings.pinEnabled || !settings.biometricEnabled || !settings.available) return false;
+    const method = settings.method === 'fingerprint' ? 'fingerprint' : settings.method === 'face' ? 'face' : 'biometrics';
     const result = await LocalAuthentication.authenticateAsync({
       promptMessage: `Unlock FocusFlow with ${method}`,
       cancelLabel: 'Use PIN',

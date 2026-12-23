@@ -19,7 +19,7 @@ export function LocalUnlockScreen({ onUnlock }: { onUnlock: () => void }) {
     void getLocalSecuritySettings().then((settings) => {
       setBiometricEnabled(settings.biometricEnabled && settings.available);
       setBiometricName(settings.method === 'face' ? 'Use face unlock' : 'Use fingerprint');
-    });
+    }).catch(() => setMessage('Secure storage is unavailable. Restart the app and try again.'));
   }, []);
 
   const unlockBiometric = async () => {

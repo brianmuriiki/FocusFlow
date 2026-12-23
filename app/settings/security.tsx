@@ -71,10 +71,14 @@ export default function SecuritySettingsScreen() {
         text: 'Turn off lock',
         style: 'destructive',
         onPress: async () => {
-          await disableLocalLock();
-          setNewPin('');
-          setConfirmPin('');
-          await refresh();
+          try {
+            await disableLocalLock();
+            setNewPin('');
+            setConfirmPin('');
+            await refresh();
+          } catch {
+            Alert.alert('Could not turn off app lock', 'Secure storage is unavailable right now. Try again.');
+          }
         },
       },
     ]);
