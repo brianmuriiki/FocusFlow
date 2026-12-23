@@ -3,6 +3,7 @@ import {
   Pressable,
   ScrollView,
   Image,
+  Platform,
   StyleProp,
   StyleSheet,
   Text,
@@ -297,6 +298,8 @@ export function PageScroll({
       style={{ flex: 1, backgroundColor: c.bg }}
       contentContainerStyle={styles.pageContent}
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+      automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
     >
       <Text style={[styles.eyebrow, { color: c.accentText }]}>{eyebrow}</Text>
       <Text style={[styles.pageTitle, { color: c.text }]}>{title}</Text>

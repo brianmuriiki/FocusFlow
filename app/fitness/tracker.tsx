@@ -8,6 +8,7 @@ import {
   createRouteSession,
   appendRouteLocations,
   finishRouteSession,
+  getRouteDistanceSummary,
   getActiveRouteSession,
   getLiveDurationSeconds,
   getRoutePoints,
@@ -15,6 +16,7 @@ import {
   pauseRouteSession,
   resumeRouteSession,
   RouteActivityType,
+  RouteDistanceSummary,
   RoutePoint,
   RouteSession,
 } from '@/src/features/fitness/routeRepository';
@@ -27,12 +29,21 @@ const LOCATION_OPTIONS = {
   distanceInterval: 4,
 };
 
+const EMPTY_DISTANCE_SUMMARY: RouteDistanceSummary = {
+  today: { walkKm: 0, rideKm: 0 },
+  thisWeek: { walkKm: 0, rideKm: 0 },
+  thisMonth: { walkKm: 0, rideKm: 0 },
+  allTime: { walkKm: 0, rideKm: 0 },
+  lastSevenDays: [],
+};
+
 export default function ActivityTrackerScreen() {
   const c = useThemeColors();
   const foregroundSubscription = useRef<Location.LocationSubscription | null>(null);
   const trackingInBackground = useRef(false);
   const [session, setSession] = useState<RouteSession | null>(null);
   const [routes, setRoutes] = useState<RouteSession[]>([]);
+  const [distanceSummary, setDistanceSummary] = useState(EMPTY_DISTANCE_SUMMARY);
   const [points, setPoints] = useState<RoutePoint[]>([]);
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -40,9 +51,14 @@ export default function ActivityTrackerScreen() {
   const [error, setError] = useState('');
 
   const refresh = useCallback(async () => {
-    const [active, history] = await Promise.all([getActiveRouteSession(), listRouteSessions(30)]);
+    const [active, history, summary] = await Promise.all([
+      getActiveRouteSession(),
+      listRouteSessions(30),
+      getRouteDistanceSummary(),
+    ]);
     setSession(active);
     setRoutes(history);
+    setDistanceSummary(summary);
     if (active?.status === 'recording') {
       const serviceRunning = await isRouteLocationUpdatesRunning();
       if (serviceRunning) {
@@ -74,6 +90,13 @@ export default function ActivityTrackerScreen() {
 
   useEffect(() => {
     const timer = setInterval(() => setClock(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      void getRouteDistanceSummary().then(setDistanceSummary).catch(() => undefined);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
@@ -239,6 +262,7 @@ export default function ActivityTrackerScreen() {
 
   return (
     <PageScroll eyebrow="GPS ACTIVITY" title="Walk & ride tracker" subtitle="Record your route, distance, and time. Route points stay on this device.">
+      <DistanceSummary summary={distanceSummary} />
       {session ? (
         <AppCard style={styles.trackingCard}>
           <View style={styles.activeHeader}>
@@ -299,6 +323,61 @@ export default function ActivityTrackerScreen() {
   );
 }
 
+function DistanceSummary({ summary }: { summary: RouteDistanceSummary }) {
+  const c = useThemeColors();
+  const periods = [
+    { title: 'Today', value: summary.today },
+    { title: 'This week', value: summary.thisWeek },
+    { title: 'This month', value: summary.thisMonth },
+    { title: 'All time', value: summary.allTime },
+  ];
+  const maxDailyDistance = Math.max(0.01, ...summary.lastSevenDays.map((day) => day.walkKm + day.rideKm));
+
+  return (
+    <AppCard style={styles.distanceCard}>
+      <View style={styles.distanceHeader}>
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.distanceTitle, { color: c.text }]}>Distance totals</Text>
+          <Text style={[styles.distanceSubtitle, { color: c.textMuted }]}>Tracked routes and manually logged walks or rides</Text>
+        </View>
+        <Text style={[styles.distanceUnit, { color: c.accentText }]}>KM</Text>
+      </View>
+      <View style={styles.periodGrid}>
+        {periods.map((period) => (
+          <View key={period.title} style={[styles.periodTile, { backgroundColor: c.bg, borderColor: c.border }]}>
+            <Text style={[styles.periodLabel, { color: c.textMuted }]}>{period.title}</Text>
+            <Text style={[styles.periodWalk, { color: c.text }]}>{period.value.walkKm.toFixed(2)} <Text style={[styles.periodUnit, { color: c.textMuted }]}>km walked</Text></Text>
+            <Text style={[styles.periodRide, { color: c.textSecondary }]}>{period.value.rideKm.toFixed(2)} km ridden</Text>
+          </View>
+        ))}
+      </View>
+      <Text style={[styles.dailyTitle, { color: c.text }]}>Last 7 days</Text>
+      <View style={styles.legend}>
+        <View style={styles.legendItem}><View style={[styles.legendDot, { backgroundColor: c.accent }]} /><Text style={[styles.legendText, { color: c.textMuted }]}>Walked</Text></View>
+        <View style={styles.legendItem}><View style={[styles.legendDot, { backgroundColor: c.accentSoft }]} /><Text style={[styles.legendText, { color: c.textMuted }]}>Ridden</Text></View>
+      </View>
+      <View style={styles.dailyList}>
+        {summary.lastSevenDays.map((day, index) => {
+          const walkedWidth = Math.min(100, (day.walkKm / maxDailyDistance) * 100);
+          const riddenWidth = Math.min(100 - walkedWidth, (day.rideKm / maxDailyDistance) * 100);
+          const isToday = index === summary.lastSevenDays.length - 1;
+          return (
+            <View key={day.date} style={styles.dailyRow}>
+              <Text style={[styles.dailyLabel, { color: isToday ? c.text : c.textMuted }]}>{isToday ? 'Today' : day.label}</Text>
+              <View style={[styles.dailyTrack, { backgroundColor: c.track }]}>
+                {walkedWidth > 0 ? <View style={[styles.dailyBar, { width: `${walkedWidth}%`, backgroundColor: c.accent }]} /> : null}
+                {riddenWidth > 0 ? <View style={[styles.dailyBar, { width: `${riddenWidth}%`, backgroundColor: c.accentSoft }]} /> : null}
+              </View>
+              <Text style={[styles.dailyValue, { color: c.textSecondary }]}>{(day.walkKm + day.rideKm).toFixed(2)}</Text>
+            </View>
+          );
+        })}
+      </View>
+      <Text style={[styles.distanceFootnote, { color: c.textMuted }]}>Daily totals use your phone’s local date. Manual walk and cycle entries are included.</Text>
+    </AppCard>
+  );
+}
+
 function Stat({ label, value }: { label: string; value: string }) {
   const c = useThemeColors();
   return <View style={styles.stat}><Text style={[styles.statLabel, { color: c.textMuted }]}>{label}</Text><Text style={[styles.statValue, { color: c.text }]}>{value}</Text></View>;
@@ -312,6 +391,29 @@ function formatClock(seconds: number) {
 }
 
 const styles = StyleSheet.create({
+  distanceCard: { marginBottom: 16 },
+  distanceHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  distanceTitle: { fontSize: 16, fontWeight: '800' },
+  distanceSubtitle: { fontSize: 11, lineHeight: 16, marginTop: 3 },
+  distanceUnit: { fontSize: 10, letterSpacing: 1, fontWeight: '900', paddingTop: 3 },
+  periodGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
+  periodTile: { width: '48%', flexGrow: 1, borderWidth: 1, borderRadius: 12, padding: 10, minWidth: 120 },
+  periodLabel: { fontSize: 10, fontWeight: '700', marginBottom: 5 },
+  periodWalk: { fontSize: 16, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  periodUnit: { fontSize: 10, fontWeight: '600' },
+  periodRide: { fontSize: 10, marginTop: 3 },
+  dailyTitle: { fontSize: 12, fontWeight: '800', marginTop: 17 },
+  legend: { flexDirection: 'row', gap: 14, marginTop: 7 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  legendDot: { width: 7, height: 7, borderRadius: 4 },
+  legendText: { fontSize: 9 },
+  dailyList: { gap: 8, marginTop: 11 },
+  dailyRow: { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  dailyLabel: { width: 38, fontSize: 10 },
+  dailyTrack: { flex: 1, height: 7, borderRadius: 5, flexDirection: 'row', overflow: 'hidden' },
+  dailyBar: { height: '100%', borderRadius: 5 },
+  dailyValue: { width: 43, textAlign: 'right', fontSize: 10, fontVariant: ['tabular-nums'] },
+  distanceFootnote: { fontSize: 9, lineHeight: 13, marginTop: 10 },
   trackingCard: { marginBottom: 15 },
   activeHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   activeTitle: { fontSize: 17, fontWeight: '800' },

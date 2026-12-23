@@ -1,6 +1,7 @@
 import { Link, router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
 import { getAnalyticsSummary } from '@/src/features/analytics/analyticsRepository';
 import { listGoals, Goal } from '@/src/features/goals/goalRepository';
 import { listUpcomingTasks, Task } from '@/src/features/tasks/taskRepository';
@@ -277,14 +278,14 @@ function DashboardHomeScreen() {
 
       <SectionHeader title="Quick actions" />
       <View style={styles.actions}>
-        <Action label="Add task" icon="＋" href="/(tabs)/tasks" />
-        <Action label="Log water" icon="◉" href="/(tabs)/health" />
-        <Action label="Record meal" icon="▤" href="/meals" />
-        <Action label="Workouts" icon="↗" href="/workouts" />
-        <Action label="Calendar" icon="▦" href="/calendar" />
-        <Action label="Plan goal" icon="◎" href="/goals" />
-        <Action label="Focus timer" icon="◷" href="/focus" />
-        <Action label="Ask assistant" icon="✦" href="/assistant" />
+        <Action label="Add task" icon="task" href="/(tabs)/tasks" />
+        <Action label="Log water" icon="water" href="/(tabs)/health" />
+        <Action label="Record meal" icon="meal" href="/meals" />
+        <Action label="Workouts" icon="workout" href="/workouts" />
+        <Action label="Calendar" icon="calendar" href="/calendar" />
+        <Action label="Plan goal" icon="goal" href="/goals" />
+        <Action label="Focus timer" icon="focus" href="/focus" />
+        <Action label="Ask assistant" icon="assistant" href="/assistant" />
       </View>
 
       <Text style={[styles.disclaimer, { color: c.textMuted }]}>
@@ -305,13 +306,33 @@ function SummaryCard({ label, value, sub }: { label: string; value: string; sub?
   );
 }
 
-function Action({ label, icon, href }: { label: string; icon: string; href: string }) {
+const actionSymbols = {
+  task: { ios: 'checklist', android: 'add_task', web: 'add_task' },
+  water: { ios: 'drop.fill', android: 'water_drop', web: 'water_drop' },
+  meal: { ios: 'fork.knife', android: 'restaurant', web: 'restaurant' },
+  workout: { ios: 'figure.run', android: 'fitness_center', web: 'fitness_center' },
+  calendar: { ios: 'calendar', android: 'calendar_month', web: 'calendar_month' },
+  goal: { ios: 'scope', android: 'flag', web: 'flag' },
+  focus: { ios: 'timer', android: 'timer', web: 'timer' },
+  assistant: { ios: 'sparkles', android: 'auto_awesome', web: 'auto_awesome' },
+} as const;
+
+function Action({ label, icon, href }: { label: string; icon: keyof typeof actionSymbols; href: string }) {
   const c = useThemeColors();
   return (
     <Link href={href as never} asChild>
-      <Pressable style={[styles.action, { backgroundColor: c.surface, borderColor: c.border }]}>
-        <Text style={[styles.actionIcon, { color: c.accentText }]}>{icon}</Text>
-        <Text style={[styles.actionText, { color: c.text }]}>{label}</Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        style={({ pressed }) => [
+          styles.action,
+          { backgroundColor: pressed ? c.tint : c.surface, borderColor: pressed ? c.accent : c.border },
+        ]}
+      >
+        <View style={[styles.actionIconWrap, { backgroundColor: c.accentSoft }]}>
+          <SymbolView name={actionSymbols[icon]} size={20} tintColor={c.accentText} />
+        </View>
+        <Text style={[styles.actionText, { color: c.text }]} numberOfLines={2}>{label}</Text>
       </Pressable>
     </Link>
   );
@@ -349,9 +370,9 @@ const styles = StyleSheet.create({
   itemTitle: { fontSize: 13, fontWeight: '600' },
   itemSub: { fontSize: 11, marginTop: 2 },
   itemDate: { fontSize: 11, fontWeight: '600' },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
-  action: { width: '48%', flexGrow: 1, borderWidth: 1, borderRadius: 14, padding: 13, flexDirection: 'row', alignItems: 'center', gap: 9 },
-  actionIcon: { fontSize: 16, fontWeight: '700' },
-  actionText: { fontWeight: '600', fontSize: 13 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 10, rowGap: 10 },
+  action: { width: '48%', minHeight: 82, borderWidth: 1, borderRadius: 15, paddingHorizontal: 12, paddingVertical: 11, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  actionIconWrap: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  actionText: { flex: 1, fontWeight: '700', fontSize: 12, lineHeight: 16 },
   disclaimer: { fontSize: 11, textAlign: 'center', marginTop: 20 },
 });

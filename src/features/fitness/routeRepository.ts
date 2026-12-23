@@ -27,6 +27,16 @@ export type RouteSession = {
   distanceM: number;
 };
 
+export type RouteDistanceTotals = { walkKm: number; rideKm: number };
+export type RouteDailyDistance = RouteDistanceTotals & { date: string; label: string };
+export type RouteDistanceSummary = {
+  today: RouteDistanceTotals;
+  thisWeek: RouteDistanceTotals;
+  thisMonth: RouteDistanceTotals;
+  allTime: RouteDistanceTotals;
+  lastSevenDays: RouteDailyDistance[];
+};
+
 type RouteSessionRow = {
   id: string;
   activity_type: RouteActivityType;
@@ -109,6 +119,62 @@ export async function listRouteSessions(limit = 20): Promise<RouteSession[]> {
   const db = await initializeLocalDatabase();
   const rows = await db.getAllAsync<RouteSessionRow>('SELECT * FROM route_sessions ORDER BY started_at DESC LIMIT ?', limit);
   return rows.map(toSession);
+}
+
+export async function getRouteDistanceSummary(now = new Date()): Promise<RouteDistanceSummary> {
+  const db = await initializeLocalDatabase();
+  const [routeRows, manualRows] = await Promise.all([
+    db.getAllAsync<{ activity_type: RouteActivityType; started_at: string; distance_m: number }>(
+      'SELECT activity_type,started_at,distance_m FROM route_sessions'
+    ),
+    db.getAllAsync<{ activity_type: string; performed_at: string; distance_km: number | null }>(
+      'SELECT activity_type,performed_at,distance_km FROM activity_records WHERE distance_km IS NOT NULL'
+    ),
+  ]);
+
+  const dayKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const todayKey = dayKey(now);
+  const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+  const weekStartKey = dayKey(weekStart);
+  const monthPrefix = todayKey.slice(0, 7);
+  const makeTotals = (): RouteDistanceTotals => ({ walkKm: 0, rideKm: 0 });
+  const today = makeTotals();
+  const thisWeek = makeTotals();
+  const thisMonth = makeTotals();
+  const allTime = makeTotals();
+  const daily = new Map<string, RouteDistanceTotals>();
+
+  const add = (activity: string, timestamp: string, km: number) => {
+    if (!Number.isFinite(km) || km <= 0) return;
+    const kind = activity === 'walk' ? 'walkKm' : activity === 'ride' || activity === 'cycle' ? 'rideKm' : null;
+    if (!kind) return;
+    const date = new Date(timestamp);
+    if (!Number.isFinite(date.getTime())) return;
+    const key = dayKey(date);
+    allTime[kind] += km;
+    const dateTotals = daily.get(key) ?? makeTotals();
+    dateTotals[kind] += km;
+    daily.set(key, dateTotals);
+    if (key === todayKey) today[kind] += km;
+    if (key >= weekStartKey && key <= todayKey) thisWeek[kind] += km;
+    if (key.slice(0, 7) === monthPrefix) thisMonth[kind] += km;
+  };
+
+  routeRows.forEach((row) => add(row.activity_type, row.started_at, row.distance_m / 1000));
+  manualRows.forEach((row) => add(row.activity_type, row.performed_at, row.distance_km ?? 0));
+
+  const lastSevenDays = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (6 - index));
+    const key = dayKey(date);
+    return {
+      date: key,
+      label: date.toLocaleDateString(undefined, { weekday: 'short' }),
+      ...(daily.get(key) ?? makeTotals()),
+    };
+  });
+
+  return { today, thisWeek, thisMonth, allTime, lastSevenDays };
 }
 
 export async function getRoutePoints(sessionId: string): Promise<RoutePoint[]> {
