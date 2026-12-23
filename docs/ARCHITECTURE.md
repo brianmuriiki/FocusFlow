@@ -2,7 +2,7 @@
 
 ## Principles
 
-- Independent Android-first app. There is no Supabase requirement, cloud account, or hosted backend.
+- Independent Android-first app. There is no Supabase requirement, account system, or app-data sync. The shared AI assistant uses a small hosted API route.
 - SQLite is the source of truth on the device (`focusflow.db` via `expo-sqlite`). Domain repositories isolate database operations from screens.
 - External data integrations are opt-in adapters. Health Connect permissions and RSS article retrieval are explicit and transparent; no private API credentials are embedded in the app.
 - All dashboards and analytics read saved records. Empty and unavailable data are displayed as `—`, never fabricated as zero.
@@ -25,7 +25,7 @@
   - `news`: on-device RSS fetch & cache across 12 topics, saved articles, reading history, optional local-only personalization (`For you` feed).
   - `analytics`: Today / 7-day / 30-day summaries and chart series from stored SQLite records.
   - `settings`: preferences, notification category preferences, theme mode, versioned JSON backup/restore (v1 backward-compatible, v2 full schema), full local data wipe.
-  - `assistant`: OpenRouter chat completions, a SecureStore-backed user API key, configurable model ID, and no automatic access to private local records.
+  - `assistant`: OpenRouter chat completions through a server-only API route; the provider key is never shipped in the app, users have no key setup, requests use a bounded message format and the free-model router, and local records are never attached automatically.
   - `security`: SecureStore-backed app PIN, persistent attempt throttling, device biometric availability, and operating-system biometric authentication. Biometric templates are never read by the app.
 
 ## Native integrations
@@ -34,3 +34,4 @@ EAS profiles support Android development clients, preview APKs, and production A
 - **Health Connect**: Android-only, opt-in reads behind `src/features/health/healthConnectAdapter.ts`. Summaries remain separate from manual records. Requires a native build with `react-native-health-connect`.
 - **OS Notifications**: Reminder preferences are persisted in SQLite and scheduled through `expo-notifications`. Native builds are required for OS delivery.
 - **OTA Updates**: EAS Update serves code and asset bundles on `preview` and `production` channels. The app version is the runtime compatibility key; native changes require a new binary.
+- **AI service**: Expo Hosting serves `app/api/assistant+api.ts`; `OPENROUTER_API_KEY` is a sensitive server environment variable. The route uses `openrouter/free`, bounds message sizes, and applies a best-effort per-instance request throttle. Provider free-tier limits still apply.

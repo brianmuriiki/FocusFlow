@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
@@ -10,16 +10,8 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { AppButton, AppCard } from '@/src/components/common/AppUI';
 import { useThemeColors } from '@/src/features/settings/appTheme';
-import {
-  AssistantMessage,
-  DEFAULT_ASSISTANT_MODEL,
-  hasOpenRouterApiKey,
-  removeOpenRouterApiKey,
-  requestAssistantReply,
-  saveOpenRouterApiKey,
-} from '@/src/features/assistant/openRouter';
+import { AssistantMessage, requestAssistantReply } from '@/src/features/assistant/openRouter';
 
 const SUGGESTIONS = [
   'Help me plan a focused day',
@@ -31,65 +23,17 @@ export default function AssistantScreen() {
   const c = useThemeColors();
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [input, setInput] = useState('');
-  const [apiKey, setApiKey] = useState('');
-  const [model, setModel] = useState(DEFAULT_ASSISTANT_MODEL);
-  const [configured, setConfigured] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
-
-  const refreshKeyState = useCallback(async () => {
-    try {
-      setConfigured(await hasOpenRouterApiKey());
-    } catch {
-      setConfigured(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void refreshKeyState();
-  }, [refreshKeyState]);
-
-  const saveKey = async () => {
-    try {
-      await saveOpenRouterApiKey(apiKey);
-      setApiKey('');
-      setConfigured(true);
-      setShowSettings(false);
-      Alert.alert('Key saved', 'Your OpenRouter key is stored securely on this device.');
-    } catch (error) {
-      Alert.alert('Could not save key', error instanceof Error ? error.message : 'Secure storage is unavailable.');
-    }
-  };
-
-  const forgetKey = () => {
-    Alert.alert('Remove OpenRouter key?', 'You will need to add it again before sending another message.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Remove key',
-        style: 'destructive',
-        onPress: async () => {
-          await removeOpenRouterApiKey();
-          setConfigured(false);
-          setMessages([]);
-        },
-      },
-    ]);
-  };
 
   const send = async (suggestion?: string) => {
     const text = (suggestion ?? input).trim();
     if (!text || busy) return;
-    if (!configured) {
-      setShowSettings(true);
-      Alert.alert('Set up your assistant', 'Add your OpenRouter API key before sending a message.');
-      return;
-    }
-    const nextMessages: AssistantMessage[] = [...messages, { role: 'user', content: text }];
+    const nextMessages: AssistantMessage[] = [...messages, { role: 'user' as const, content: text }].slice(-12);
     setInput('');
     setMessages(nextMessages);
     setBusy(true);
     try {
-      const reply = await requestAssistantReply(nextMessages, model);
+      const reply = await requestAssistantReply(nextMessages);
       setMessages([...nextMessages, { role: 'assistant', content: reply }]);
     } catch (error) {
       setMessages(messages);
@@ -117,45 +61,10 @@ export default function AssistantScreen() {
             <Text style={[styles.title, { color: c.text }]}>FocusFlow Assistant</Text>
             <Text style={[styles.subtitle, { color: c.textMuted }]}>Your AI partner for focus, habits, and wellness</Text>
           </View>
-          <Pressable onPress={() => setShowSettings((value) => !value)} style={[styles.settingsButton, { borderColor: c.border }]}>
-            <Text style={{ color: c.accentText, fontWeight: '700' }}>{showSettings ? 'Close' : 'Key'}</Text>
-          </Pressable>
         </View>
 
-        {showSettings || !configured ? (
-          <AppCard style={styles.setupCard}>
-            <Text style={[styles.cardTitle, { color: c.text }]}>Connect OpenRouter</Text>
-            <Text style={[styles.helper, { color: c.textMuted }]}>Create an API key at openrouter.ai, then add it here. You control its model access and spending limits.</Text>
-            <TextInput
-              value={apiKey}
-              onChangeText={setApiKey}
-              placeholder="sk-or-v1-…"
-              placeholderTextColor={c.textMuted}
-              secureTextEntry
-              autoCapitalize="none"
-              autoCorrect={false}
-              style={[styles.input, { borderColor: c.border, color: c.text, backgroundColor: c.bg }]}
-            />
-            <Text style={[styles.helper, { color: c.textMuted, marginTop: 10 }]}>Model ID (default: openrouter/free)</Text>
-            <TextInput
-              value={model}
-              onChangeText={setModel}
-              placeholder={DEFAULT_ASSISTANT_MODEL}
-              placeholderTextColor={c.textMuted}
-              autoCapitalize="none"
-              autoCorrect={false}
-              style={[styles.input, { borderColor: c.border, color: c.text, backgroundColor: c.bg }]}
-            />
-            <View style={styles.buttonRow}>
-              <AppButton label="Save key securely" onPress={() => void saveKey()} disabled={!apiKey.trim()} style={{ flex: 1 }} />
-              {configured ? <AppButton label="Remove key" variant="danger" onPress={forgetKey} /> : null}
-            </View>
-            <Text style={[styles.helper, { color: c.textMuted, marginTop: 9 }]}>Your key is stored in Android secure storage. Messages are sent to OpenRouter using your key and may incur charges based on your account and selected model.</Text>
-          </AppCard>
-        ) : null}
-
         <View style={[styles.privacyNote, { backgroundColor: c.infoSoft }]}>
-          <Text style={[styles.privacyText, { color: c.info }]}>Your FocusFlow records are not shared automatically. Only the conversation shown here is sent to OpenRouter.</Text>
+          <Text style={[styles.privacyText, { color: c.info }]}>FocusFlow provides this assistant for everyone. Only the conversation shown here is sent to our AI service; your app records are never attached.</Text>
         </View>
 
         {messages.length === 0 ? (
@@ -215,12 +124,7 @@ const styles = StyleSheet.create({
   headingText: { flex: 1 },
   title: { fontSize: 21, fontWeight: '800' },
   subtitle: { fontSize: 12, marginTop: 3 },
-  settingsButton: { borderWidth: 1, borderRadius: 11, paddingVertical: 8, paddingHorizontal: 12 },
-  setupCard: { marginBottom: 14 },
-  cardTitle: { fontSize: 16, fontWeight: '800', marginBottom: 6 },
   helper: { fontSize: 13, lineHeight: 19 },
-  input: { borderWidth: 1, borderRadius: 11, paddingHorizontal: 12, paddingVertical: 11, marginTop: 8, fontSize: 14 },
-  buttonRow: { flexDirection: 'row', gap: 9, alignItems: 'center', marginTop: 10 },
   privacyNote: { borderRadius: 12, padding: 12, marginBottom: 20 },
   privacyText: { fontSize: 12, lineHeight: 18, fontWeight: '600' },
   welcome: { paddingTop: 12 },

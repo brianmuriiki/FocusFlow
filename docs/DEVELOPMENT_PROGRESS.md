@@ -47,7 +47,8 @@ Updated 22 December 2026.
 - **Reminders (`/settings/notifications`)**: per-category reminder toggles, daily check-in scheduling, repeating water reminders, Android notification channel, and local preference storage. Delivery requires a rebuilt native app; the daily check-in is a general prompt and does not summarize database contents.
 - **Backup & restore (`/(tabs)/profile`)**: versioned JSON export (`version: 2`) and transactional restore supporting both legacy v1 and v2 backups.
 - **OTA updates (`/settings/updates`)**: EAS Update configured with preview and production channels, app-version runtime compatibility, automatic launch checks, and a manual check/download/restart screen.
-- **AI Assistant (`/assistant`)**: OpenRouter chat with configurable model IDs, user-managed API key in Android SecureStore, conversation-only context, and local screen-session history.
+- **AI Assistant (`/assistant`)**: shared OpenRouter free-model service through a server API route, bounded conversation input, server-held provider key, conversation-only context, per-instance throttling, and local screen-session history.
+- **AI service deployment**: production endpoint hosted on Expo Hosting at `https://techie254-focusflow.expo.app/api/assistant`; provider credentials are kept in the EAS production environment and are excluded from app bundles.
 - **Local App Lock (`/settings/security`)**: six-digit PIN stored in SecureStore, optional Android fingerprint/iOS Face ID or Touch ID prompt, app lock at launch/background, and a one-minute wait after five invalid PIN attempts.
 
 ## Visual identity and layout

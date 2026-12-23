@@ -79,7 +79,8 @@
       },
       "eas": {
         "projectId": "b123e920-680a-40bb-9749-bef7629b38c3"
-      }
+      },
+      "aiServiceUrl": "https://techie254-focusflow.expo.app"
     },
     "owner": "techie254",
     "runtimeVersion": {
