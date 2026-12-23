@@ -187,6 +187,7 @@ export default function ProfileScreen() {
           <AppButton label="Health Connect" variant="secondary" onPress={() => router.push('/settings/health-connect')} style={styles.shortcut} />
           <AppButton label="Analytics" variant="secondary" onPress={() => router.push('/analytics')} style={styles.shortcut} />
           <AppButton label="Workouts" variant="secondary" onPress={() => router.push('/workouts')} style={styles.shortcut} />
+          <AppButton label="App updates" variant="secondary" onPress={() => router.push('/settings/updates')} style={styles.shortcut} />
         </View>
       </AppCard>
 

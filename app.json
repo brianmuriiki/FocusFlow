@@ -69,6 +69,14 @@
         "projectId": "b123e920-680a-40bb-9749-bef7629b38c3"
       }
     },
-    "owner": "techie254"
+    "owner": "techie254",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/b123e920-680a-40bb-9749-bef7629b38c3",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    }
   }
 }

@@ -20,7 +20,7 @@
 - **Nutrition**: starter food catalog (`Typical estimate`) + custom foods, meal logging with immutable nutrition snapshots, date navigation, editing, daily calorie/macro targets, and future meal planning.
 - **Personalized News**: on-device RSS fetch across 12 topics, offline cache, search, saved stories, publisher links, share, `Read` indicators, and local-only `For you` ranking (never uses health records).
 - **Analytics**: Today / 7-day / 30-day summaries and bar charts across productivity, focus, fitness, health, nutrition, and goals. Missing data displays `—`.
-- **Settings, Backup & Privacy**: light/dark/system theme, `kg`/`lb` & `km`/`mi` units, reminder category preferences, reading-history deletion, versioned JSON backup export/restore (v1 backward-compatible, v2 full schema), and full local data wipe.
+- **Settings, Backup & Privacy**: light/dark/system theme, `kg`/`lb` & `km`/`mi` units, reminder category preferences, reading-history deletion, versioned JSON backup export/restore (v1 backward-compatible, v2 full schema), full local data wipe, and manual OTA update checks.
 
 ## Checks
 
@@ -30,11 +30,12 @@
 
 ## Android builds & native integrations
 
-The `eas.json` profiles provide a development client, preview APK, and production AAB. Replace `com.focusflow.app` in `app.json` with an Android package identifier you own before publishing.
+The `eas.json` profiles provide a development client, preview APK, and production AAB. Preview and production use matching EAS Update channels with the app version as the runtime compatibility key. Replace `com.focusflow.app` in `app.json` with an Android package identifier you own before publishing.
 
 Native integrations:
 - **Android Health Connect**: opt-in read access for steps, exercise, distance, active calories, sleep, and weight. Requires an Android development or production build; Expo Go is unsupported. See `/settings/health-connect` in the app.
 - **OS-level Reminders**: local reminder schedules use `expo-notifications`; delivery requires an Android or iOS native build.
+- **OTA Updates**: `expo-updates` checks on launch and the Profile screen provides a manual check, download, and restart flow. Native code and permission changes still require a new build.
 
 ## Documentation
 

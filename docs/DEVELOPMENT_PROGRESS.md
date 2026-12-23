@@ -46,6 +46,7 @@ Updated 22 December 2026.
 - **Analytics (`/analytics`)**: Today / Last 7 days / Last 30 days summaries across Productivity, Focus, Fitness, Health, Nutrition, and Goals with bar charts; missing data displays `—` rather than zero.
 - **Reminders (`/settings/notifications`)**: per-category reminder toggles, daily check-in scheduling, repeating water reminders, Android notification channel, and local preference storage. Delivery requires a rebuilt native app; the daily check-in is a general prompt and does not summarize database contents.
 - **Backup & restore (`/(tabs)/profile`)**: versioned JSON export (`version: 2`) and transactional restore supporting both legacy v1 and v2 backups.
+- **OTA updates (`/settings/updates`)**: EAS Update configured with preview and production channels, app-version runtime compatibility, automatic launch checks, and a manual check/download/restart screen.
 
 ## Release verification
 

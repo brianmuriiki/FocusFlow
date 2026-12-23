@@ -77,6 +77,7 @@ function RootLayoutNav() {
         <Stack.Screen name="workouts/session" options={{ title: 'Workout Session' }} />
         <Stack.Screen name="settings/notifications" options={{ title: 'Reminders' }} />
         <Stack.Screen name="settings/health-connect" options={{ title: 'Health Connect' }} />
+        <Stack.Screen name="settings/updates" options={{ title: 'App updates' }} />
       </Stack>
     </ThemeProvider>
   );

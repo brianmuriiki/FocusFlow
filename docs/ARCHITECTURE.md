@@ -31,3 +31,4 @@
 EAS profiles support Android development clients, preview APKs, and production AABs.
 - **Health Connect**: Android-only, opt-in reads behind `src/features/health/healthConnectAdapter.ts`. Summaries remain separate from manual records. Requires a native build with `react-native-health-connect`.
 - **OS Notifications**: Reminder preferences are persisted in SQLite and scheduled through `expo-notifications`. Native builds are required for OS delivery.
+- **OTA Updates**: EAS Update serves code and asset bundles on `preview` and `production` channels. The app version is the runtime compatibility key; native changes require a new binary.
