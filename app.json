@@ -2,7 +2,7 @@
   "expo": {
     "name": "FocusFlow",
     "slug": "focusflow",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "focusflow",
@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "com.focusflow.app",
-      "versionCode": 4,
+      "versionCode": 5,
       "permissions": [
         "android.permission.health.READ_STEPS",
         "android.permission.health.READ_EXERCISE",
