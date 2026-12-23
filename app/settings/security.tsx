@@ -56,7 +56,7 @@ export default function SecuritySettingsScreen() {
       setNewPin('');
       setConfirmPin('');
       await refresh();
-      Alert.alert(settings.pinEnabled ? 'PIN changed' : 'App lock enabled', 'FocusFlow will ask for your PIN when you reopen the app.');
+      Alert.alert(settings.pinEnabled ? 'PIN changed' : 'App lock enabled', 'FocusFlow will ask for your PIN or enabled biometrics after 24 hours.');
     } catch (error) {
       Alert.alert('Could not save PIN', error instanceof Error ? error.message : 'Secure storage is unavailable.');
     } finally {
@@ -98,14 +98,14 @@ export default function SecuritySettingsScreen() {
     <PageScroll
       eyebrow="PRIVACY & ACCESS"
       title="Security & app lock"
-      subtitle="Protect FocusFlow on this phone with a private PIN and, when available, fingerprint or face unlock."
+      subtitle="Protect FocusFlow on this phone with a private PIN and, when available, fingerprint or face unlock. Authentication is requested once every 24 hours."
     >
       <AppCard style={styles.card}>
         <View style={styles.row}>
           <View style={styles.copy}>
             <Text style={[styles.cardTitle, { color: c.text }]}>Six-digit app PIN</Text>
             <Text style={[styles.body, { color: c.textMuted }]}>
-              {settings.pinEnabled ? 'A PIN is set. Change it below if needed.' : 'Set a PIN to require authentication when FocusFlow opens.'}
+              {settings.pinEnabled ? 'A PIN is set. FocusFlow asks for it once every 24 hours.' : 'Set a PIN to protect FocusFlow once every 24 hours.'}
             </Text>
           </View>
           <View style={[styles.status, { backgroundColor: settings.pinEnabled ? c.accentSoft : c.surfaceMuted }]}>
@@ -169,7 +169,7 @@ export default function SecuritySettingsScreen() {
 
       <AppCard tinted style={styles.card}>
         <Text style={[styles.cardTitle, { color: c.accentText }]}>Private to this device</Text>
-        <Text style={[styles.body, { color: c.textSecondary }]}>Your PIN is stored in the phone’s encrypted secure storage. FocusFlow does not save or receive fingerprint data. Five incorrect PIN attempts trigger a one-minute wait.</Text>
+        <Text style={[styles.body, { color: c.textSecondary }]}>Your PIN is stored in the phone’s encrypted secure storage. FocusFlow asks you to authenticate once every 24 hours, including while the app stays open. Fingerprint or face data stays with your phone. Five incorrect PIN attempts trigger a one-minute wait.</Text>
       </AppCard>
 
       {settings.pinEnabled ? (

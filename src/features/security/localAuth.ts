@@ -4,6 +4,8 @@ import * as SecureStore from 'expo-secure-store';
 const PIN_KEY = 'focusflow_local_pin';
 const BIOMETRIC_KEY = 'focusflow_local_biometric_unlock';
 const ATTEMPTS_KEY = 'focusflow_local_pin_attempts';
+const LAST_UNLOCK_KEY = 'focusflow_local_last_unlock_at';
+const REAUTH_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const PIN_LENGTH = 6;
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS = 60_000;
@@ -63,13 +65,34 @@ export async function getLocalSecuritySettings(): Promise<LocalSecuritySettings>
   };
 }
 
+export async function isLocalUnlockRequired(now = Date.now()) {
+  if (!(await SecureStore.isAvailableAsync())) throw new Error('Secure storage is not available on this device.');
+  const [pin, lastUnlock] = await Promise.all([
+    SecureStore.getItemAsync(PIN_KEY),
+    SecureStore.getItemAsync(LAST_UNLOCK_KEY),
+  ]);
+  if (!pin) return false;
+  if (!lastUnlock) return true;
+  const lastUnlockAt = Number(lastUnlock);
+  return !Number.isFinite(lastUnlockAt) || now - lastUnlockAt >= REAUTH_INTERVAL_MS;
+}
+
+async function recordSuccessfulUnlock() {
+  await SecureStore.setItemAsync(LAST_UNLOCK_KEY, String(Date.now()), {
+    keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+  });
+}
+
 export async function saveLocalPin(pin: string) {
   if (!validatePin(pin)) throw new Error('Your PIN must contain exactly six digits.');
   if (!(await SecureStore.isAvailableAsync())) throw new Error('Secure storage is not available on this device.');
   await SecureStore.setItemAsync(PIN_KEY, pin, {
     keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
   });
-  await SecureStore.deleteItemAsync(ATTEMPTS_KEY);
+  await Promise.all([
+    SecureStore.deleteItemAsync(ATTEMPTS_KEY),
+    recordSuccessfulUnlock(),
+  ]);
 }
 
 export async function setBiometricUnlockEnabled(enabled: boolean) {
@@ -93,6 +116,7 @@ export async function authenticateWithBiometrics() {
       fallbackLabel: 'Use PIN',
       disableDeviceFallback: true,
     });
+    if (result.success) await recordSuccessfulUnlock();
     return result.success;
   } catch {
     return false;
@@ -134,6 +158,7 @@ export async function verifyLocalPin(pin: string) {
   }
 
   await SecureStore.deleteItemAsync(ATTEMPTS_KEY);
+  await recordSuccessfulUnlock();
   return { success: true, message: '' };
 }
 
@@ -142,5 +167,6 @@ export async function disableLocalLock() {
     SecureStore.deleteItemAsync(PIN_KEY),
     SecureStore.deleteItemAsync(BIOMETRIC_KEY),
     SecureStore.deleteItemAsync(ATTEMPTS_KEY),
+    SecureStore.deleteItemAsync(LAST_UNLOCK_KEY),
   ]);
 }

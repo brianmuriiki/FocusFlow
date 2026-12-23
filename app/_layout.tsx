@@ -9,7 +9,7 @@ import { useRef, useState } from 'react';
 import 'react-native-reanimated';
 
 import { AppThemeProvider, useAppTheme } from '@/src/features/settings/appTheme';
-import { getLocalSecuritySettings } from '@/src/features/security/localAuth';
+import { getLocalSecuritySettings, isLocalUnlockRequired } from '@/src/features/security/localAuth';
 import { LocalUnlockScreen } from '@/src/features/security/LocalUnlockScreen';
 import '@/src/features/fitness/routeTrackingService';
 
@@ -67,9 +67,10 @@ function RootLayoutNav() {
     }
 
     void getLocalSecuritySettings()
-      .then((settings) => {
+      .then(async (settings) => {
+        const unlockRequired = await isLocalUnlockRequired();
         lockEnabled.current = settings.pinEnabled;
-        setLocked(settings.pinEnabled);
+        setLocked(unlockRequired);
       })
       .catch(() => {
         if (Platform.OS !== 'web') setLocked(true);
@@ -81,24 +82,33 @@ function RootLayoutNav() {
     if (Platform.OS === 'web') return;
 
     const subscription = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
       const checkId = ++securityCheckId.current;
-      if (state === 'inactive' || state === 'background' || state === 'active') {
-        if ((state === 'inactive' || state === 'background') && lockEnabled.current) setLocked(true);
-        void getLocalSecuritySettings()
-          .then((settings) => {
-            if (securityCheckId.current !== checkId) return;
-            lockEnabled.current = settings.pinEnabled;
-            if ((state === 'inactive' || state === 'background') && settings.pinEnabled) setLocked(true);
-            if (state === 'active' && !settings.pinEnabled) setLocked(false);
-          })
-          .catch(() => {
-            if (securityCheckId.current === checkId && (state === 'inactive' || state === 'background') && lockEnabled.current) {
-              setLocked(true);
-            }
-          });
-      }
+      void Promise.all([getLocalSecuritySettings(), isLocalUnlockRequired()])
+        .then(([settings, unlockRequired]) => {
+          if (securityCheckId.current !== checkId) return;
+          lockEnabled.current = settings.pinEnabled;
+          setLocked(unlockRequired);
+        })
+        .catch(() => {
+          if (securityCheckId.current === checkId && lockEnabled.current) setLocked(true);
+        });
     });
     return () => subscription.remove();
+  }, []);
+
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    const timer = setInterval(() => {
+      void isLocalUnlockRequired()
+        .then((unlockRequired) => {
+          if (unlockRequired) setLocked(true);
+        })
+        .catch(() => {
+          if (lockEnabled.current) setLocked(true);
+        });
+    }, 60_000);
+    return () => clearInterval(timer);
   }, []);
 
   return (
