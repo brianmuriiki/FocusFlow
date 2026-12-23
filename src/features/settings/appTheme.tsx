@@ -31,14 +31,14 @@ export const LIGHT_COLORS: ThemeColors = {
   border: '#E5ECE7',
   text: '#172720',
   textSecondary: '#52655B',
-  textMuted: '#75827B',
+  textMuted: '#66736C',
   accent: '#16856A',
   accentText: '#16785F',
   accentSoft: '#DDF0E6',
   track: '#D9EAE1',
   danger: '#B3403A',
   dangerSoft: '#FBECEB',
-  warning: '#B97A1D',
+  warning: '#986411',
   warningSoft: '#FDF4E3',
   info: '#3B6EA8',
   infoSoft: '#EAF1FA',
@@ -126,7 +126,7 @@ function mapColor(color: unknown, property: string): unknown {
   }
   if (property === 'color') {
     if (value === '#172720') return '#EDF5EF';
-    if (['#52655b', '#637168', '#748179', '#75827b'].includes(value)) return '#B9C6BE';
+    if (['#52655b', '#637168', '#748179', '#75827b', '#66736c'].includes(value)) return '#B9C6BE';
     if (value === '#89958f') return '#8F9C94';
     if (value === '#16856a' || value === '#16785f') return '#58C69A';
     if (value === '#a04740') return '#E3837D';

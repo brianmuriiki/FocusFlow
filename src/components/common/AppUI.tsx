@@ -314,6 +314,7 @@ const styles = StyleSheet.create({
   },
   button: {
     borderRadius: 11,
+    minHeight: 44,
     paddingVertical: 11,
     paddingHorizontal: 15,
     alignItems: 'center',
@@ -324,6 +325,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   chip: {
+    minHeight: 40,
     paddingHorizontal: 11,
     paddingVertical: 7,
     borderRadius: 9,
