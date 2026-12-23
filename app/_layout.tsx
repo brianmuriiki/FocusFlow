@@ -11,6 +11,7 @@ import 'react-native-reanimated';
 import { AppThemeProvider, useAppTheme } from '@/src/features/settings/appTheme';
 import { getLocalSecuritySettings, isLocalUnlockRequired } from '@/src/features/security/localAuth';
 import { LocalUnlockScreen } from '@/src/features/security/LocalUnlockScreen';
+import { UpdatePrompt } from '@/src/features/updates/UpdatePrompt';
 import '@/src/features/fitness/routeTrackingService';
 
 export { ErrorBoundary } from 'expo-router';
@@ -148,6 +149,7 @@ function RootLayoutNav() {
           <Stack.Screen name="settings/security" options={{ title: 'Security & app lock' }} />
           <Stack.Screen name="assistant" options={{ title: 'FocusFlow Assistant' }} />
         </Stack>
+        <UpdatePrompt enabled={!securityLoading && !locked} />
         {securityLoading ? <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]} /> : null}
         {!securityLoading && locked ? (
           <LocalUnlockScreen onUnlock={() => setLocked(false)} />
