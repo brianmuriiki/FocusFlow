@@ -17,6 +17,7 @@ import {
 } from '@/src/features/fitness/workoutRepository';
 import { useThemeColors } from '@/src/features/settings/appTheme';
 import { AppButton, AppCard, Chip, EmptyState, PageScroll } from '@/src/components/common/AppUI';
+import { ExerciseIllustration } from '@/src/components/fitness/ExerciseIllustration';
 
 const difficulties: ExerciseDifficulty[] = ['beginner', 'intermediate', 'advanced'];
 
@@ -152,9 +153,12 @@ export default function ExercisesScreen() {
             <Pressable
               key={item.id}
               onPress={() => setExpandedId(expanded ? null : item.id)}
+              accessibilityRole="button"
+              accessibilityLabel={`${expanded ? 'Hide' : 'Show'} ${item.name} exercise illustration and instructions`}
               style={[styles.item, { backgroundColor: c.surface, borderColor: c.border }]}
             >
               <View style={styles.itemHead}>
+                <ExerciseIllustration exerciseId={item.id} category={item.category} compact />
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.itemTitle, { color: c.text }]}>{item.name}</Text>
                   <Text style={[styles.itemMeta, { color: c.accentText }]}>
@@ -169,6 +173,7 @@ export default function ExercisesScreen() {
               </View>
               {expanded ? (
                 <View style={[styles.details, { borderTopColor: c.border }]}>
+                  <ExerciseIllustration exerciseId={item.id} category={item.category} />
                   {item.description ? <Text style={[styles.body, { color: c.textSecondary }]}>{item.description}</Text> : null}
                   {item.instructions ? (
                     <Text style={[styles.instructions, { color: c.text }]}>{item.instructions}</Text>
