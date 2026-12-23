@@ -2,7 +2,7 @@
   "expo": {
     "name": "FocusFlow",
     "slug": "focusflow",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "focusflow",
@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "com.focusflow.app",
-      "versionCode": 2,
+      "versionCode": 3,
       "permissions": [
         "android.permission.health.READ_STEPS",
         "android.permission.health.READ_EXERCISE",
@@ -60,7 +60,13 @@
       ],
       "expo-sharing",
       "expo-sqlite",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Use Face ID to unlock FocusFlow."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

@@ -20,6 +20,7 @@
 - **Nutrition**: starter food catalog (`Typical estimate`) + custom foods, meal logging with immutable nutrition snapshots, date navigation, editing, daily calorie/macro targets, and future meal planning.
 - **Personalized News**: on-device RSS fetch across 12 topics, offline cache, search, saved stories, publisher links, share, `Read` indicators, and local-only `For you` ranking (never uses health records).
 - **AI Assistant**: chat with an OpenRouter model for planning and general wellness support. Add your own OpenRouter key; it is stored in Android SecureStore and only conversation messages are sent to OpenRouter.
+- **Local App Lock**: six-digit PIN in encrypted device secure storage, optional enrolled fingerprint/face unlock through the operating system, background/reopen locking, and a timed wait after five incorrect PIN attempts. No biometric data leaves the phone.
 - **Analytics**: Today / 7-day / 30-day summaries and bar charts across productivity, focus, fitness, health, nutrition, and goals. Missing data displays `—`.
 - **Settings, Backup & Privacy**: light/dark/system theme, `kg`/`lb` & `km`/`mi` units, reminder category preferences, reading-history deletion, versioned JSON backup export/restore (v1 backward-compatible, v2 full schema), full local data wipe, and manual OTA update checks.
 
@@ -42,6 +43,7 @@ Native integrations:
 - **OS-level Reminders**: local reminder schedules use `expo-notifications`; delivery requires an Android or iOS native build.
 - **OTA Updates**: `expo-updates` checks on launch and the Profile screen provides a manual check, download, and restart flow. Native code and permission changes still require a new build.
 - **AI Assistant**: open **Profile → AI Assistant**, add an OpenRouter API key, then chat. The default model is `openrouter/free`; enter another OpenRouter model ID to use it. The user’s OpenRouter account controls model access and costs.
+- **Local app lock**: open **Profile → Security & app lock** to create a six-digit PIN and enable biometric unlock when the phone has an enrolled fingerprint or face. The app locks when it is put in the background and when reopened.
 
 ## Documentation
 

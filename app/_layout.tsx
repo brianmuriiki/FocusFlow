@@ -4,9 +4,13 @@ import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState, Platform, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
 import 'react-native-reanimated';
 
 import { AppThemeProvider, useAppTheme } from '@/src/features/settings/appTheme';
+import { getLocalSecuritySettings } from '@/src/features/security/localAuth';
+import { LocalUnlockScreen } from '@/src/features/security/LocalUnlockScreen';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -50,36 +54,75 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   const { isDark, colors } = useAppTheme();
+  const [securityLoading, setSecurityLoading] = useState(true);
+  const [locked, setLocked] = useState(false);
+  const lockEnabled = useRef(false);
+
+  useEffect(() => {
+    void getLocalSecuritySettings()
+      .then((settings) => {
+        lockEnabled.current = settings.pinEnabled;
+        setLocked(settings.pinEnabled);
+      })
+      .catch(() => {
+        if (Platform.OS !== 'web') setLocked(true);
+      })
+      .finally(() => setSecurityLoading(false));
+  }, []);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state !== 'background') return;
+      void getLocalSecuritySettings()
+        .then((settings) => {
+          lockEnabled.current = settings.pinEnabled;
+          if (settings.pinEnabled) setLocked(true);
+        })
+        .catch(() => {
+          if (lockEnabled.current) setLocked(true);
+        });
+    });
+    return () => subscription.remove();
+  }, []);
 
   return (
     <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: colors.surface },
-          headerTintColor: colors.text,
-          headerShadowVisible: false,
-          headerBackTitle: 'Back',
-        }}
-      >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="focus" options={{ title: 'Focus Timer' }} />
-        <Stack.Screen name="calendar/index" options={{ title: 'Calendar' }} />
-        <Stack.Screen name="habits/index" options={{ title: 'Habits' }} />
-        <Stack.Screen name="goals/index" options={{ title: 'Goals' }} />
-        <Stack.Screen name="meals/index" options={{ title: 'Nutrition & Meals' }} />
-        <Stack.Screen name="analytics" options={{ title: 'Analytics' }} />
-        <Stack.Screen name="health/sleep" options={{ title: 'Sleep' }} />
-        <Stack.Screen name="health/weight" options={{ title: 'Weight' }} />
-        <Stack.Screen name="health/check-in" options={{ title: 'Wellness Check-in' }} />
-        <Stack.Screen name="exercises/index" options={{ title: 'Exercise Library' }} />
-        <Stack.Screen name="workouts/index" options={{ title: 'Workout Plans' }} />
-        <Stack.Screen name="workouts/session" options={{ title: 'Workout Session' }} />
-        <Stack.Screen name="settings/notifications" options={{ title: 'Reminders' }} />
-        <Stack.Screen name="settings/health-connect" options={{ title: 'Health Connect' }} />
-        <Stack.Screen name="settings/updates" options={{ title: 'App updates' }} />
-        <Stack.Screen name="assistant" options={{ title: 'FocusFlow Assistant' }} />
-      </Stack>
+      <View style={styles.root}>
+        <Stack
+          screenOptions={{
+            headerStyle: { backgroundColor: colors.surface },
+            headerTintColor: colors.text,
+            headerShadowVisible: false,
+            headerBackTitle: 'Back',
+          }}
+        >
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="focus" options={{ title: 'Focus Timer' }} />
+          <Stack.Screen name="calendar/index" options={{ title: 'Calendar' }} />
+          <Stack.Screen name="habits/index" options={{ title: 'Habits' }} />
+          <Stack.Screen name="goals/index" options={{ title: 'Goals' }} />
+          <Stack.Screen name="meals/index" options={{ title: 'Nutrition & Meals' }} />
+          <Stack.Screen name="analytics" options={{ title: 'Analytics' }} />
+          <Stack.Screen name="health/sleep" options={{ title: 'Sleep' }} />
+          <Stack.Screen name="health/weight" options={{ title: 'Weight' }} />
+          <Stack.Screen name="health/check-in" options={{ title: 'Wellness Check-in' }} />
+          <Stack.Screen name="exercises/index" options={{ title: 'Exercise Library' }} />
+          <Stack.Screen name="workouts/index" options={{ title: 'Workout Plans' }} />
+          <Stack.Screen name="workouts/session" options={{ title: 'Workout Session' }} />
+          <Stack.Screen name="settings/notifications" options={{ title: 'Reminders' }} />
+          <Stack.Screen name="settings/health-connect" options={{ title: 'Health Connect' }} />
+          <Stack.Screen name="settings/updates" options={{ title: 'App updates' }} />
+          <Stack.Screen name="settings/security" options={{ title: 'Security & app lock' }} />
+          <Stack.Screen name="assistant" options={{ title: 'FocusFlow Assistant' }} />
+        </Stack>
+        {securityLoading ? <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]} /> : null}
+        {!securityLoading && locked ? (
+          <LocalUnlockScreen onUnlock={() => setLocked(false)} />
+        ) : null}
+      </View>
     </ThemeProvider>
   );
 }
+
+const styles = StyleSheet.create({ root: { flex: 1 } });

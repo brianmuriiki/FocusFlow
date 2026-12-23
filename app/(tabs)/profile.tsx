@@ -188,6 +188,7 @@ export default function ProfileScreen() {
           <AppButton label="Analytics" variant="secondary" onPress={() => router.push('/analytics')} style={styles.shortcut} />
           <AppButton label="Workouts" variant="secondary" onPress={() => router.push('/workouts')} style={styles.shortcut} />
           <AppButton label="App updates" variant="secondary" onPress={() => router.push('/settings/updates')} style={styles.shortcut} />
+          <AppButton label="Security & app lock" variant="secondary" onPress={() => router.push('/settings/security')} style={styles.shortcut} />
           <AppButton label="AI Assistant" variant="secondary" onPress={() => router.push('/assistant')} style={styles.shortcut} />
         </View>
       </AppCard>

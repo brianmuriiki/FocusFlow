@@ -48,6 +48,7 @@ Updated 22 December 2026.
 - **Backup & restore (`/(tabs)/profile`)**: versioned JSON export (`version: 2`) and transactional restore supporting both legacy v1 and v2 backups.
 - **OTA updates (`/settings/updates`)**: EAS Update configured with preview and production channels, app-version runtime compatibility, automatic launch checks, and a manual check/download/restart screen.
 - **AI Assistant (`/assistant`)**: OpenRouter chat with configurable model IDs, user-managed API key in Android SecureStore, conversation-only context, and local screen-session history.
+- **Local App Lock (`/settings/security`)**: six-digit PIN stored in SecureStore, optional Android fingerprint/iOS Face ID or Touch ID prompt, app lock at launch/background, and a one-minute wait after five invalid PIN attempts.
 
 ## Visual identity and layout
 
