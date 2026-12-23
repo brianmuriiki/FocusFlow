@@ -2,7 +2,7 @@ import * as SQLite from 'expo-sqlite';
 import { STARTER_EXERCISES } from '@/src/features/fitness/exerciseCatalog';
 import { STARTER_FOODS } from '@/src/features/nutrition/foodCatalog';
 
-export const DATABASE_SCHEMA_VERSION = 2;
+export const DATABASE_SCHEMA_VERSION = 3;
 
 let database: SQLite.SQLiteDatabase | null = null;
 let initPromise: Promise<SQLite.SQLiteDatabase> | null = null;
@@ -290,6 +290,32 @@ async function runMigrations(db: SQLite.SQLiteDatabase) {
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS calendar_events_start_idx ON calendar_events(starts_at);
+
+    CREATE TABLE IF NOT EXISTS route_sessions (
+      id TEXT PRIMARY KEY NOT NULL,
+      activity_type TEXT NOT NULL CHECK(activity_type IN ('walk','ride')),
+      started_at TEXT NOT NULL,
+      ended_at TEXT,
+      status TEXT NOT NULL CHECK(status IN ('recording','paused','complete')),
+      paused_at TEXT,
+      paused_seconds INTEGER NOT NULL DEFAULT 0 CHECK(paused_seconds>=0),
+      duration_seconds INTEGER NOT NULL DEFAULT 0 CHECK(duration_seconds>=0),
+      distance_m REAL NOT NULL DEFAULT 0 CHECK(distance_m>=0)
+    );
+    CREATE INDEX IF NOT EXISTS route_sessions_started_idx ON route_sessions(started_at DESC);
+
+    CREATE TABLE IF NOT EXISTS route_points (
+      session_id TEXT NOT NULL REFERENCES route_sessions(id) ON DELETE CASCADE,
+      sequence INTEGER NOT NULL,
+      latitude REAL NOT NULL,
+      longitude REAL NOT NULL,
+      altitude_m REAL,
+      accuracy_m REAL NOT NULL,
+      speed_mps REAL,
+      recorded_at TEXT NOT NULL,
+      PRIMARY KEY(session_id, sequence)
+    );
+    CREATE INDEX IF NOT EXISTS route_points_session_idx ON route_points(session_id,sequence);
   `);
 
   // Ensure columns added after initial schema exist on upgraded databases.

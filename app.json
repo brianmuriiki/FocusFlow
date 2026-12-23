@@ -2,7 +2,7 @@
   "expo": {
     "name": "FocusFlow",
     "slug": "focusflow",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "focusflow",
@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "com.focusflow.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "permissions": [
         "android.permission.health.READ_STEPS",
         "android.permission.health.READ_EXERCISE",
@@ -65,6 +65,16 @@
         "expo-local-authentication",
         {
           "faceIDPermission": "Use Face ID to unlock FocusFlow."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "FocusFlow uses your location to record a walk or ride route.",
+          "locationAlwaysAndWhenInUsePermission": "Allow FocusFlow to continue recording your walk or ride when the app is minimized or your screen is locked.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
     ],

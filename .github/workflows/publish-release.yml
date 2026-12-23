@@ -19,7 +19,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          APK_PATH="releases/FocusFlow-${GITHUB_REF_NAME#v}.apk"
+          test -f "$APK_PATH"
           gh release create "$GITHUB_REF_NAME" \
-            releases/FocusFlow-preview.apk \
+            "$APK_PATH" \
             --title "FocusFlow ${GITHUB_REF_NAME#v}" \
             --notes "Android APK for FocusFlow ${GITHUB_REF_NAME#v}. Install it on an Android phone to get started."

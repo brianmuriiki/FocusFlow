@@ -74,8 +74,14 @@ export default function FitnessScreen() {
       <Text style={[styles.label, { color: c.accentText }]}>MOVEMENT</Text>
       <Text style={[styles.title, { color: c.text }]}>Fitness</Text>
       <Text style={[styles.subtitle, { color: c.textMuted }]}>
-        Build workout plans, browse exercises, and log activities privately. No GPS location is collected.
+        Build workout plans, browse exercises, and record walks or rides with a private GPS route.
       </Text>
+
+      <AppCard tinted style={{ marginTop: 12 }}>
+        <Text style={[styles.formTitle, { color: c.text }]}>Walk & ride tracker</Text>
+        <Text style={[styles.subtitle, { color: c.textSecondary, marginBottom: 10 }]}>Follow your route on a map, see your distance and time, and keep saved traces on this device.</Text>
+        <AppButton label="Open GPS tracker" onPress={() => router.push('/fitness/tracker')} />
+      </AppCard>
 
       <View style={styles.navButtons}>
         <AppButton label="Workout Plans" onPress={() => router.push('/workouts')} style={{ flex: 1 }} />

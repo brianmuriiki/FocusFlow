@@ -11,6 +11,7 @@ import 'react-native-reanimated';
 import { AppThemeProvider, useAppTheme } from '@/src/features/settings/appTheme';
 import { getLocalSecuritySettings } from '@/src/features/security/localAuth';
 import { LocalUnlockScreen } from '@/src/features/security/LocalUnlockScreen';
+import '@/src/features/fitness/routeTrackingService';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -57,6 +58,7 @@ function RootLayoutNav() {
   const [securityLoading, setSecurityLoading] = useState(Platform.OS !== 'web');
   const [locked, setLocked] = useState(false);
   const lockEnabled = useRef(false);
+  const securityCheckId = useRef(0);
 
   useEffect(() => {
     if (Platform.OS === 'web') {
@@ -79,15 +81,22 @@ function RootLayoutNav() {
     if (Platform.OS === 'web') return;
 
     const subscription = AppState.addEventListener('change', (state) => {
-      if (state !== 'background') return;
-      void getLocalSecuritySettings()
-        .then((settings) => {
-          lockEnabled.current = settings.pinEnabled;
-          if (settings.pinEnabled) setLocked(true);
-        })
-        .catch(() => {
-          if (lockEnabled.current) setLocked(true);
-        });
+      const checkId = ++securityCheckId.current;
+      if (state === 'inactive' || state === 'background' || state === 'active') {
+        if ((state === 'inactive' || state === 'background') && lockEnabled.current) setLocked(true);
+        void getLocalSecuritySettings()
+          .then((settings) => {
+            if (securityCheckId.current !== checkId) return;
+            lockEnabled.current = settings.pinEnabled;
+            if ((state === 'inactive' || state === 'background') && settings.pinEnabled) setLocked(true);
+            if (state === 'active' && !settings.pinEnabled) setLocked(false);
+          })
+          .catch(() => {
+            if (securityCheckId.current === checkId && (state === 'inactive' || state === 'background') && lockEnabled.current) {
+              setLocked(true);
+            }
+          });
+      }
     });
     return () => subscription.remove();
   }, []);
@@ -116,6 +125,7 @@ function RootLayoutNav() {
           <Stack.Screen name="health/weight" options={{ title: 'Weight' }} />
           <Stack.Screen name="health/check-in" options={{ title: 'Wellness Check-in' }} />
           <Stack.Screen name="exercises/index" options={{ title: 'Exercise Library' }} />
+          <Stack.Screen name="fitness/tracker" options={{ title: 'Walk & ride tracker' }} />
           <Stack.Screen name="workouts/index" options={{ title: 'Workout Plans' }} />
           <Stack.Screen name="workouts/session" options={{ title: 'Workout Session' }} />
           <Stack.Screen name="settings/notifications" options={{ title: 'Reminders' }} />

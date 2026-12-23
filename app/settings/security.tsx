@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Alert, AppState, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { AppButton, AppCard, PageScroll } from '@/src/components/common/AppUI';
 import { useThemeColors } from '@/src/features/settings/appTheme';
 import {
@@ -30,6 +30,15 @@ export default function SecuritySettingsScreen() {
 
   useEffect(() => {
     void refresh().catch(() => Alert.alert('Security unavailable', 'Secure storage could not be opened on this device.'));
+  }, [refresh]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        void refresh().catch(() => Alert.alert('Security unavailable', 'Security settings could not be refreshed.'));
+      }
+    });
+    return () => subscription.remove();
   }, [refresh]);
 
   const savePin = async () => {
