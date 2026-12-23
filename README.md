@@ -32,6 +32,10 @@
 
 The `eas.json` profiles provide a development client, preview APK, and production AAB. Preview and production use matching EAS Update channels with the app version as the runtime compatibility key. Replace `com.focusflow.app` in `app.json` with an Android package identifier you own before publishing.
 
+### Download the Android preview
+
+[Download FocusFlow for Android](releases/FocusFlow-preview.apk) (APK, 97 MB). Install it on an Android device that supports 32-bit or 64-bit ARM. The build checks for OTA updates on launch; the Profile screen also has a manual update check.
+
 Native integrations:
 - **Android Health Connect**: opt-in read access for steps, exercise, distance, active calories, sleep, and weight. Requires an Android development or production build; Expo Go is unsupported. See `/settings/health-connect` in the app.
 - **OS-level Reminders**: local reminder schedules use `expo-notifications`; delivery requires an Android or iOS native build.
