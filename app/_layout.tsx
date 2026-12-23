@@ -54,11 +54,16 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   const { isDark, colors } = useAppTheme();
-  const [securityLoading, setSecurityLoading] = useState(true);
+  const [securityLoading, setSecurityLoading] = useState(Platform.OS !== 'web');
   const [locked, setLocked] = useState(false);
   const lockEnabled = useRef(false);
 
   useEffect(() => {
+    if (Platform.OS === 'web') {
+      setSecurityLoading(false);
+      return;
+    }
+
     void getLocalSecuritySettings()
       .then((settings) => {
         lockEnabled.current = settings.pinEnabled;
@@ -71,6 +76,8 @@ function RootLayoutNav() {
   }, []);
 
   useEffect(() => {
+    if (Platform.OS === 'web') return;
+
     const subscription = AppState.addEventListener('change', (state) => {
       if (state !== 'background') return;
       void getLocalSecuritySettings()
