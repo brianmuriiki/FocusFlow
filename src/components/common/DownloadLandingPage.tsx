@@ -1,7 +1,7 @@
 import { Link } from 'expo-router';
 import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-const DOWNLOAD_URL = 'https://github.com/brianmuriiki/FocusFlow/releases/download/v1.0.3/FocusFlow-1.0.3.apk';
+const DOWNLOAD_URL = 'https://expo.dev/artifacts/eas/z2UHLh1pOK2jd0ZURI0lkNCuJNsI8yFijpYE8JyHZe8.apk';
 const REPOSITORY_URL = 'https://github.com/brianmuriiki/FocusFlow';
 
 const features = [
@@ -30,11 +30,11 @@ export default function DownloadLandingPage() {
             <Text nativeID="ff-hero-title" style={[styles.heroTitle, compact && styles.heroTitleCompact]}>Make space for{ '\n' }what matters.</Text>
             <Text style={styles.heroBody}>One considered workspace for focus, wellbeing, and steady progress. Designed to help you do meaningful work and still feel good at the end of the day.</Text>
             <View style={styles.heroActions}>
-              <Link href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" download="FocusFlow-1.0.3.apk" style={styles.downloadButton}>
+              <Link href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" download="FocusFlow-1.0.4.apk" style={styles.downloadButton}>
                 <Text style={styles.downloadIcon}>↓</Text>
                 <View>
                   <Text style={styles.downloadLabel}>Download for Android</Text>
-                  <Text style={styles.downloadMeta}>Version 1.0.3  ·  Android APK</Text>
+                  <Text style={styles.downloadMeta}>Version 1.0.4  ·  Android APK · 50 MB</Text>
                 </View>
               </Link>
               <Text style={styles.compatibility}>Free to download · ARM Android phones</Text>
@@ -100,7 +100,7 @@ export default function DownloadLandingPage() {
         <View nativeID="ff-privacy" style={[styles.privacyBand, compact && styles.privacyBandCompact]}>
           <View style={styles.privacyMark}><Text style={styles.privacyMarkText}>◉</Text></View>
           <View nativeID="ff-privacy-copy" style={styles.privacyCopy}><Text style={styles.privacyTitle}>Your goals are personal. Your data should be, too.</Text><Text style={styles.privacyBody}>FocusFlow keeps your tasks, routines, and wellness records on your device. No account setup. No data-selling. Just your own workspace.</Text></View>
-          <Link href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" download="FocusFlow-1.0.3.apk" style={styles.privacyCta}><Text style={styles.privacyCtaText}>Get FocusFlow  →</Text></Link>
+          <Link href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" download="FocusFlow-1.0.4.apk" style={styles.privacyCta}><Text style={styles.privacyCtaText}>Get FocusFlow  →</Text></Link>
         </View>
 
         <View nativeID="ff-footer" style={[styles.footer, compact && styles.footerCompact]}>
