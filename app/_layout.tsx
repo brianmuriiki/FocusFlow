@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { AppState, Platform, StyleSheet, View } from 'react-native';
+import { AppState, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { useRef, useState } from 'react';
 import 'react-native-reanimated';
 
@@ -96,6 +96,7 @@ function RootLayoutNav() {
     <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <View style={styles.root}>
+        <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Stack
           screenOptions={{
             headerStyle: { backgroundColor: colors.surface },
@@ -127,6 +128,7 @@ function RootLayoutNav() {
         {!securityLoading && locked ? (
           <LocalUnlockScreen onUnlock={() => setLocked(false)} />
         ) : null}
+        </KeyboardAvoidingView>
       </View>
     </ThemeProvider>
   );

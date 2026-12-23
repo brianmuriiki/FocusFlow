@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import {
   Alert,
-  KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -45,11 +43,7 @@ export default function AssistantScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={[styles.page, { backgroundColor: c.bg }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 92 : 0}
-    >
+    <View style={[styles.page, { backgroundColor: c.bg }]}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
@@ -111,7 +105,7 @@ export default function AssistantScreen() {
           <Text style={styles.sendText}>{busy ? '…' : 'Send'}</Text>
         </Pressable>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -139,7 +133,7 @@ const styles = StyleSheet.create({
   messageText: { fontSize: 14, lineHeight: 21 },
   thinking: { fontSize: 13, fontStyle: 'italic', paddingHorizontal: 4 },
   disclaimer: { fontSize: 11, lineHeight: 16, textAlign: 'center', marginTop: 22, paddingHorizontal: 10 },
-  composer: { flexDirection: 'row', alignItems: 'flex-end', gap: 9, borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 10, paddingBottom: Platform.OS === 'ios' ? 24 : 12 },
+  composer: { flexDirection: 'row', alignItems: 'flex-end', gap: 9, borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 10, paddingBottom: 12 },
   composerInput: { flex: 1, minHeight: 44, maxHeight: 120, borderRadius: 14, borderWidth: 1, paddingHorizontal: 12, paddingTop: 11, paddingBottom: 10, fontSize: 14 },
   sendButton: { minWidth: 58, height: 44, borderRadius: 13, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   sendText: { color: '#FFFFFF', fontWeight: '800' },
