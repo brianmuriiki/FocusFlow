@@ -14,7 +14,7 @@ import {
 import { clearReadingHistory } from '@/src/features/news/newsRepository';
 import { createLocalBackup, restoreLocalBackup } from '@/src/features/settings/backupRepository';
 import { useAppTheme, useThemeColors } from '@/src/features/settings/appTheme';
-import { AppButton, AppCard } from '@/src/components/common/AppUI';
+import { AppButton, AppCard, BrandLockup } from '@/src/components/common/AppUI';
 
 export default function ProfileScreen() {
   const c = useThemeColors();
@@ -125,7 +125,7 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView style={[styles.page, { backgroundColor: c.bg }]} contentContainerStyle={styles.content}>
-      <Text style={[styles.brand, { color: c.accentText }]}>FocusFlow</Text>
+      <BrandLockup style={styles.brand} />
       <Text style={[styles.label, { color: c.accentText }]}>YOUR SPACE</Text>
       <Text style={[styles.title, { color: c.text }]}>Profile & settings</Text>
       <Text style={[styles.subtitle, { color: c.textMuted }]}>Your preferences and records stay on this device.</Text>
@@ -188,6 +188,7 @@ export default function ProfileScreen() {
           <AppButton label="Analytics" variant="secondary" onPress={() => router.push('/analytics')} style={styles.shortcut} />
           <AppButton label="Workouts" variant="secondary" onPress={() => router.push('/workouts')} style={styles.shortcut} />
           <AppButton label="App updates" variant="secondary" onPress={() => router.push('/settings/updates')} style={styles.shortcut} />
+          <AppButton label="AI Assistant" variant="secondary" onPress={() => router.push('/assistant')} style={styles.shortcut} />
         </View>
       </AppCard>
 
@@ -300,8 +301,8 @@ function Unit({
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  content: { padding: 18, paddingTop: 22, paddingBottom: 38 },
-  brand: { fontSize: 17, fontWeight: '800', marginBottom: 20 },
+  content: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 14, paddingBottom: 40 },
+  brand: { marginBottom: 16 },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.1 },
   title: { fontSize: 27, fontWeight: '700', marginTop: 4 },
   subtitle: { fontSize: 12, marginTop: 4 },

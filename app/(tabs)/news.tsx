@@ -23,6 +23,7 @@ import {
   refreshNews,
   toggleSaved,
 } from '@/src/features/news/newsRepository';
+import { BrandLockup } from '@/src/components/common/AppUI';
 import { rankArticlesForUser } from '@/src/features/news/newsPersonalization';
 import { getPreferences, saveNewsCategories, updatePreference } from '@/src/features/settings/settingsRepository';
 import { useThemeColors } from '@/src/features/settings/appTheme';
@@ -160,7 +161,7 @@ export default function NewsScreen() {
   return (
     <View style={[styles.page, { backgroundColor: c.bg }]}>
       <View style={styles.top}>
-        <Text style={[styles.brand, { color: c.accentText }]}>FocusFlow</Text>
+        <BrandLockup style={styles.brand} />
         <Text style={[styles.label, { color: c.accentText }]}>YOUR READING SPACE</Text>
         <Text style={[styles.title, { color: c.text }]}>News</Text>
         <Text style={[styles.subtitle, { color: c.textMuted }]}>
@@ -306,13 +307,13 @@ export default function NewsScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  top: { paddingHorizontal: 18, paddingTop: 22 },
-  brand: { fontSize: 17, fontWeight: '800', marginBottom: 18 },
+  top: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 14 },
+  brand: { marginBottom: 16 },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.1 },
   title: { fontSize: 29, fontWeight: '700', marginTop: 4 },
   subtitle: { fontSize: 11, lineHeight: 16, marginTop: 4 },
   search: { borderWidth: 1, borderRadius: 10, padding: 10, marginTop: 10, fontSize: 12 },
-  filters: { paddingHorizontal: 18, paddingVertical: 10, gap: 6, alignItems: 'center' },
+  filters: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingVertical: 10, gap: 6, alignItems: 'center' },
   filter: { borderWidth: 1, borderRadius: 9, paddingVertical: 7, paddingHorizontal: 10 },
   filterText: { fontSize: 11 },
   editTopics: { paddingVertical: 7, paddingHorizontal: 10 },
@@ -330,8 +331,8 @@ const styles = StyleSheet.create({
   refresh: { minWidth: 95, alignItems: 'flex-end' },
   refreshText: { fontSize: 12, fontWeight: '700' },
   message: { fontSize: 11, paddingHorizontal: 18, marginTop: 4 },
-  articles: { padding: 16, paddingBottom: 12 },
-  article: { borderRadius: 15, borderWidth: 1, padding: 14, marginBottom: 9 },
+  articles: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16 },
+  article: { width: '100%', borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
   source: { fontSize: 10, fontWeight: '700' },
   articleTitle: { fontSize: 14, fontWeight: '700', lineHeight: 20, marginTop: 5 },
   excerpt: { fontSize: 12, lineHeight: 17, marginTop: 5 },

@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import {
   Pressable,
   ScrollView,
+  Image,
   StyleProp,
   StyleSheet,
   Text,
@@ -36,6 +37,20 @@ export function AppCard({
   );
 }
 
+export function BrandLockup({ style }: { style?: StyleProp<ViewStyle> }) {
+  const c = useThemeColors();
+  return (
+    <View style={[styles.brandLockup, style]}>
+      <Image
+        source={require('../../../assets/images/icon.png')}
+        accessibilityLabel="FocusFlow brand mark"
+        style={styles.brandMark}
+      />
+      <Text style={[styles.brandName, { color: c.accentText }]}>FocusFlow</Text>
+    </View>
+  );
+}
+
 export function SectionHeader({
   title,
   actionLabel,
@@ -50,7 +65,7 @@ export function SectionHeader({
     <View style={styles.sectionHeader}>
       <Text style={[styles.sectionTitle, { color: c.text }]}>{title}</Text>
       {actionLabel && onAction ? (
-        <Pressable onPress={onAction} hitSlop={8}>
+        <Pressable accessibilityRole="button" onPress={onAction} hitSlop={8}>
           <Text style={[styles.sectionAction, { color: c.accentText }]}>{actionLabel}</Text>
         </Pressable>
       ) : null}
@@ -115,6 +130,8 @@ export function AppButton({
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: bg, opacity: disabled ? 0.5 : pressed ? 0.85 : 1 },
@@ -139,6 +156,8 @@ export function Chip({
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
       style={[
         styles.chip,
         {
@@ -288,6 +307,9 @@ export function PageScroll({
 }
 
 const styles = StyleSheet.create({
+  brandLockup: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  brandMark: { width: 28, height: 28, borderRadius: 9 },
+  brandName: { fontSize: 16, fontWeight: '800', letterSpacing: -0.2 },
   card: {
     borderRadius: 16,
     borderWidth: 1,
@@ -325,7 +347,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   chip: {
-    minHeight: 40,
+    minHeight: 44,
     paddingHorizontal: 11,
     paddingVertical: 7,
     borderRadius: 9,
@@ -346,11 +368,11 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   statLabel: {
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 3,
   },
   statSub: {
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 2,
   },
   emptyCard: {
@@ -365,8 +387,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   emptyBody: {
-    fontSize: 12,
-    lineHeight: 17,
+    fontSize: 13,
+    lineHeight: 19,
     textAlign: 'center',
     marginTop: 5,
   },
@@ -396,7 +418,7 @@ const styles = StyleSheet.create({
   chartLabel: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 10,
+    fontSize: 11,
   },
   chartEmptyNote: {
     fontSize: 11,
@@ -404,8 +426,12 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   pageContent: {
-    padding: 18,
-    paddingBottom: 38,
+    width: '100%',
+    maxWidth: 980,
+    alignSelf: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 14,
+    paddingBottom: 40,
   },
   eyebrow: {
     fontSize: 10,
@@ -413,14 +439,16 @@ const styles = StyleSheet.create({
     letterSpacing: 1.2,
   },
   pageTitle: {
-    fontSize: 27,
-    fontWeight: '700',
-    marginTop: 4,
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: '800',
+    letterSpacing: -0.5,
+    marginTop: 5,
   },
   pageSubtitle: {
-    fontSize: 12,
-    lineHeight: 18,
-    marginTop: 4,
-    marginBottom: 14,
+    fontSize: 13,
+    lineHeight: 20,
+    marginTop: 6,
+    marginBottom: 18,
   },
 });

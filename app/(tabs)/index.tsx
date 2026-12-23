@@ -7,7 +7,7 @@ import { listUpcomingTasks, Task } from '@/src/features/tasks/taskRepository';
 import { Article, listNews } from '@/src/features/news/newsRepository';
 import { getNutritionGoals, getPreferences, NutritionGoals } from '@/src/features/settings/settingsRepository';
 import { useThemeColors } from '@/src/features/settings/appTheme';
-import { AppCard, ProgressBar, SectionHeader } from '@/src/components/common/AppUI';
+import { AppCard, BrandLockup, ProgressBar, SectionHeader } from '@/src/components/common/AppUI';
 import { formatDuration, formatWeight } from '@/src/utils/units';
 import { formatShortDate, getGreeting } from '@/src/utils/date';
 
@@ -61,7 +61,7 @@ export default function HomeScreen() {
     <ScrollView style={[styles.screen, { backgroundColor: c.bg }]} contentContainerStyle={styles.content}>
       <View style={styles.topline}>
         <View>
-          <Text style={[styles.brand, { color: c.accentText }]}>FocusFlow</Text>
+          <BrandLockup style={styles.brand} />
           <Text style={[styles.date, { color: c.textMuted }]}>{dateLabel}</Text>
         </View>
         <Link href="/(tabs)/profile" asChild>
@@ -277,6 +277,8 @@ export default function HomeScreen() {
         <Action label="Workouts" icon="↗" href="/workouts" />
         <Action label="Calendar" icon="▦" href="/calendar" />
         <Action label="Plan goal" icon="◎" href="/goals" />
+        <Action label="Focus timer" icon="◷" href="/focus" />
+        <Action label="Ask assistant" icon="✦" href="/assistant" />
       </View>
 
       <Text style={[styles.disclaimer, { color: c.textMuted }]}>
@@ -311,9 +313,9 @@ function Action({ label, icon, href }: { label: string; icon: string; href: stri
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { paddingHorizontal: 18, paddingTop: 20, paddingBottom: 34 },
+  content: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 14, paddingBottom: 40 },
   topline: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22 },
-  brand: { fontSize: 19, fontWeight: '800', letterSpacing: -0.4 },
+  brand: { marginBottom: 3 },
   date: { fontSize: 12, marginTop: 2 },
   avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontSize: 16, fontWeight: '700' },

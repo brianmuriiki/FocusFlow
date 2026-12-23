@@ -11,7 +11,7 @@ import {
   WaterLog,
 } from '@/src/features/health/waterRepository';
 import { useThemeColors } from '@/src/features/settings/appTheme';
-import { AppButton, AppCard, BarChart, EmptyState, ProgressBar, SectionHeader } from '@/src/components/common/AppUI';
+import { AppButton, AppCard, BarChart, BrandLockup, EmptyState, ProgressBar, SectionHeader } from '@/src/components/common/AppUI';
 
 export default function HealthScreen() {
   const c = useThemeColors();
@@ -61,7 +61,7 @@ export default function HealthScreen() {
 
   return (
     <ScrollView style={[styles.page, { backgroundColor: c.bg }]} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      <Text style={[styles.brand, { color: c.accentText }]}>FocusFlow</Text>
+      <BrandLockup style={styles.brand} />
       <Text style={[styles.label, { color: c.accentText }]}>WELLNESS</Text>
       <Text style={[styles.title, { color: c.text }]}>Health & Hydration</Text>
       <Text style={[styles.subtitle, { color: c.textMuted }]}>
@@ -163,8 +163,8 @@ export default function HealthScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  content: { padding: 18, paddingTop: 22, paddingBottom: 35 },
-  brand: { fontSize: 17, fontWeight: '800', marginBottom: 20 },
+  content: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 14, paddingBottom: 40 },
+  brand: { marginBottom: 16 },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
   title: { fontSize: 29, fontWeight: '700', marginTop: 4 },
   subtitle: { fontSize: 12, marginTop: 4 },

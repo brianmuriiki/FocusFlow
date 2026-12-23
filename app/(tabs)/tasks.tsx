@@ -27,6 +27,7 @@ import {
   updateProject,
   updateTask,
 } from '@/src/features/tasks/taskRepository';
+import { BrandLockup } from '@/src/components/common/AppUI';
 import { useThemeColors } from '@/src/features/settings/appTheme';
 import { parseLocalDateInput, toLocalDateKey } from '@/src/utils/date';
 
@@ -195,7 +196,7 @@ export default function TasksScreen() {
   const header = (
     <View>
       <View style={styles.header}>
-        <Text style={[styles.brand, { color: c.accentText }]}>FocusFlow</Text>
+        <BrandLockup style={styles.brand} />
         <Text style={[styles.kicker, { color: c.accentText }]}>MAKE ROOM FOR WHAT MATTERS</Text>
         <Text style={[styles.heading, { color: c.text }]}>Tasks</Text>
         <Text style={[styles.sub, { color: c.textMuted }]}>Saved privately on this device. Tap a task to edit or update its status.</Text>
@@ -539,9 +540,9 @@ function FilterRow({
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  listContent: { paddingBottom: 32 },
-  header: { paddingHorizontal: 20, paddingTop: 22 },
-  brand: { fontSize: 17, fontWeight: '800', marginBottom: 20 },
+  listContent: { paddingBottom: 40 },
+  header: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 14 },
+  brand: { fontSize: 17, fontWeight: '800', marginBottom: 16 },
   kicker: { fontSize: 10, fontWeight: '800', letterSpacing: 1.1 },
   heading: { fontSize: 29, fontWeight: '700', marginTop: 4 },
   sub: { fontSize: 12, marginTop: 4 },
@@ -576,7 +577,7 @@ const styles = StyleSheet.create({
   listHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal: 20, marginTop: 20, marginBottom: 9 },
   listTitle: { fontSize: 16, fontWeight: '700' },
   count: { fontSize: 12 },
-  task: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 12, marginBottom: 8, marginHorizontal: 18 },
+  task: { width: '100%', maxWidth: 940, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 13, marginBottom: 10 },
   check: { width: 24, height: 24, borderRadius: 8, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   checkText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
   taskBody: { flex: 1, marginLeft: 11 },

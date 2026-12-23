@@ -6,7 +6,7 @@ import { listWorkoutHistory, WorkoutSession } from '@/src/features/fitness/worko
 import { formatPace } from '@/src/features/fitness/workoutMath';
 import { getPreferences } from '@/src/features/settings/settingsRepository';
 import { useThemeColors } from '@/src/features/settings/appTheme';
-import { AppButton, AppCard, Chip, EmptyState, SectionHeader } from '@/src/components/common/AppUI';
+import { AppButton, AppCard, BrandLockup, Chip, EmptyState, SectionHeader } from '@/src/components/common/AppUI';
 import { formatDistance, formatWeight, unitToKm } from '@/src/utils/units';
 
 const kinds = ['walk', 'run', 'cycle', 'workout'];
@@ -70,7 +70,7 @@ export default function FitnessScreen() {
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={[styles.brand, { color: c.accentText }]}>FocusFlow</Text>
+      <BrandLockup style={styles.brand} />
       <Text style={[styles.label, { color: c.accentText }]}>MOVEMENT</Text>
       <Text style={[styles.title, { color: c.text }]}>Fitness</Text>
       <Text style={[styles.subtitle, { color: c.textMuted }]}>
@@ -197,8 +197,8 @@ export default function FitnessScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  content: { padding: 18, paddingTop: 22, paddingBottom: 35 },
-  brand: { fontSize: 17, fontWeight: '800', marginBottom: 20 },
+  content: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 14, paddingBottom: 40 },
+  brand: { marginBottom: 16 },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
   title: { fontSize: 29, fontWeight: '700', marginTop: 4 },
   subtitle: { fontSize: 12, lineHeight: 18, marginTop: 4 },

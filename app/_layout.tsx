@@ -78,6 +78,7 @@ function RootLayoutNav() {
         <Stack.Screen name="settings/notifications" options={{ title: 'Reminders' }} />
         <Stack.Screen name="settings/health-connect" options={{ title: 'Health Connect' }} />
         <Stack.Screen name="settings/updates" options={{ title: 'App updates' }} />
+        <Stack.Screen name="assistant" options={{ title: 'FocusFlow Assistant' }} />
       </Stack>
     </ThemeProvider>
   );

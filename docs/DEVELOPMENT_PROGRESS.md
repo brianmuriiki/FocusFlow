@@ -7,7 +7,7 @@ Updated 22 December 2026.
 ### Foundation & Architecture
 - Expo SDK 58, React Native 0.88, Expo Router, TypeScript (`strict: true`), six-tab navigation, clean stack screen titles, and EAS build profiles (`development`, `preview` APK, `production` AAB).
 - Independent on-device SQLite database (`focusflow.db`, schema version `2` with idempotent migrations and catalog seeding). No Supabase credentials or mandatory account required.
-- Theme system (`system`, `light`, `dark`) with shared color tokens (`useThemeColors`) and backward-compatible `useThemedStyles`.
+- Theme system (`system`, `light`, `dark`) with shared color tokens (`useThemeColors`) and backward-compatible `useThemedStyles`; shared page gutters, tablet content widths, safe-area tab layout, accessible controls, and FocusFlow brand assets.
 - Reusable UI library in `src/components/common/AppUI.tsx` (`AppCard`, `SectionHeader`, `ProgressBar`, `AppButton`, `Chip`, `StatTile`, `EmptyState`, `BarChart`, `PageScroll`).
 - Hermes-safe UUID generator (`src/utils/id.ts`), timezone-safe local date helpers (`src/utils/date.ts`), and unit conversion utilities (`src/utils/units.ts`).
 - Home dashboard with time-of-day greeting, daily productivity progress bar, tasks/focus/water/movement/nutrition/sleep/weight summary cards, habits progress, upcoming deadlines, active goals, saved reading snippet, and quick actions.
@@ -47,6 +47,13 @@ Updated 22 December 2026.
 - **Reminders (`/settings/notifications`)**: per-category reminder toggles, daily check-in scheduling, repeating water reminders, Android notification channel, and local preference storage. Delivery requires a rebuilt native app; the daily check-in is a general prompt and does not summarize database contents.
 - **Backup & restore (`/(tabs)/profile`)**: versioned JSON export (`version: 2`) and transactional restore supporting both legacy v1 and v2 backups.
 - **OTA updates (`/settings/updates`)**: EAS Update configured with preview and production channels, app-version runtime compatibility, automatic launch checks, and a manual check/download/restart screen.
+- **AI Assistant (`/assistant`)**: OpenRouter chat with configurable model IDs, user-managed API key in Android SecureStore, conversation-only context, and local screen-session history.
+
+## Visual identity and layout
+
+- FocusFlow has a custom focus-and-flow app mark, adaptive Android foreground, monochrome icon, splash image, and web favicon. Source artwork lives in `assets/brand/`.
+- Tab screens respect the device top safe area. Shared screens use consistent 20 dp side gutters and a 980 dp content width cap so layouts remain readable on tablets.
+- The Android launcher icon is part of the native app package; installing a build made before the new identity will continue to show the previous icon until the app is rebuilt.
 
 ## Release verification
 

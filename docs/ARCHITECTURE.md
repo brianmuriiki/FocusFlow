@@ -9,7 +9,7 @@
 
 ## Current structure
 
-- **Routes (`app/`)**: Expo Router with six primary tabs (`Home`, `Tasks`, `News`, `Health`, `Fitness`, `Profile`) and stack screens for `Focus Timer`, `Calendar`, `Habits`, `Goals`, `Nutrition & Meals`, `Analytics`, `Sleep`, `Weight`, `Wellness Check-in`, `Exercise Library`, `Workout Plans`, `Workout Session`, `Reminders`, and `Health Connect`.
+- **Routes (`app/`)**: Expo Router with six primary tabs (`Home`, `Tasks`, `News`, `Health`, `Fitness`, `Profile`) and stack screens for `Focus Timer`, `Calendar`, `Habits`, `Goals`, `Nutrition & Meals`, `Analytics`, `Sleep`, `Weight`, `Wellness Check-in`, `Exercise Library`, `Workout Plans`, `Workout Session`, `Reminders`, `Health Connect`, `App updates`, and `AI Assistant`.
 - **Shared UI (`src/components/common/AppUI.tsx`)**: Reusable theme-aware components (`AppCard`, `SectionHeader`, `ProgressBar`, `AppButton`, `Chip`, `StatTile`, `EmptyState`, `BarChart`, `PageScroll`).
 - **Theme (`src/features/settings/appTheme.tsx`)**: System / light / dark theme tokens persisted in SQLite (`useThemeColors` and `useThemedStyles`).
 - **Utilities (`src/utils/`)**: Hermes-safe UUID generator (`generateId`), local date helpers (`toLocalDateKey`, `parseLocalDateInput`, `getGreeting`, `getDaysInMonth`), and unit conversion/formatting helpers (`kg`/`lb`, `km`/`mi`, durations).
@@ -25,6 +25,7 @@
   - `news`: on-device RSS fetch & cache across 12 topics, saved articles, reading history, optional local-only personalization (`For you` feed).
   - `analytics`: Today / 7-day / 30-day summaries and chart series from stored SQLite records.
   - `settings`: preferences, notification category preferences, theme mode, versioned JSON backup/restore (v1 backward-compatible, v2 full schema), full local data wipe.
+  - `assistant`: OpenRouter chat completions, a SecureStore-backed user API key, configurable model ID, and no automatic access to private local records.
 
 ## Native integrations
 

@@ -318,7 +318,7 @@ export default function CalendarScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  content: { padding: 18, paddingBottom: 36 },
+  content: { width: '100%', maxWidth: 980, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 14, paddingBottom: 40 },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
   title: { fontSize: 27, fontWeight: '700', marginTop: 4 },
   viewTabs: { flexDirection: 'row', gap: 6, marginTop: 12, alignItems: 'center' },
