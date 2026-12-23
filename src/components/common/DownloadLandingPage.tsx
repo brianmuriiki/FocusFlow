@@ -1,4 +1,5 @@
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Link } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { BrandLockup } from '@/src/components/common/AppUI';
 
 const DOWNLOAD_URL = 'https://github.com/brianmuriiki/FocusFlow/blob/main/releases/FocusFlow-preview.apk?raw=1';
@@ -12,16 +13,15 @@ const features = [
 
 export default function DownloadLandingPage() {
   const compact = useWindowDimensions().width < 760;
-  const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
 
   return (
     <ScrollView style={[styles.page, { backgroundColor: '#F5F7F1' }]} contentContainerStyle={styles.pageContent}>
       <View style={[styles.shell, compact && styles.shellCompact]}>
         <View style={styles.nav}>
           <BrandLockup />
-          <Pressable accessibilityRole="link" onPress={() => open(REPOSITORY_URL)} style={styles.repoLink}>
+          <Link href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" style={styles.repoLink}>
             <Text style={styles.repoLinkText}>Explore the project  ↗</Text>
-          </Pressable>
+          </Link>
         </View>
 
         <View style={[styles.hero, compact && styles.heroCompact]}>
@@ -31,13 +31,13 @@ export default function DownloadLandingPage() {
             <Text style={[styles.heroTitle, compact && styles.heroTitleCompact]}>Make space for{ '\n' }what matters.</Text>
             <Text style={styles.heroBody}>One considered workspace for focus, wellbeing, and steady progress. Designed to help you do meaningful work and still feel good at the end of the day.</Text>
             <View style={styles.heroActions}>
-              <Pressable accessibilityRole="link" onPress={() => open(DOWNLOAD_URL)} style={({ pressed }) => [styles.downloadButton, pressed && styles.pressed]}>
+              <Link href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" download="FocusFlow-preview.apk" style={styles.downloadButton}>
                 <Text style={styles.downloadIcon}>↓</Text>
                 <View>
                   <Text style={styles.downloadLabel}>Download for Android</Text>
                   <Text style={styles.downloadMeta}>Version 1.0.2  ·  49 MB APK</Text>
                 </View>
-              </Pressable>
+              </Link>
               <Text style={styles.compatibility}>Free to download · ARM Android phones</Text>
             </View>
             <View style={styles.proofRow}>
@@ -101,7 +101,7 @@ export default function DownloadLandingPage() {
         <View style={[styles.privacyBand, compact && styles.privacyBandCompact]}>
           <View style={styles.privacyMark}><Text style={styles.privacyMarkText}>◉</Text></View>
           <View style={styles.privacyCopy}><Text style={styles.privacyTitle}>Your goals are personal. Your data should be, too.</Text><Text style={styles.privacyBody}>FocusFlow keeps your tasks, routines, and wellness records on your device. No account setup. No data-selling. Just your own workspace.</Text></View>
-          <Pressable accessibilityRole="link" onPress={() => open(DOWNLOAD_URL)} style={styles.privacyCta}><Text style={styles.privacyCtaText}>Get FocusFlow  →</Text></Pressable>
+          <Link href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" download="FocusFlow-preview.apk" style={styles.privacyCta}><Text style={styles.privacyCtaText}>Get FocusFlow  →</Text></Link>
         </View>
 
         <View style={[styles.footer, compact && styles.footerCompact]}>
