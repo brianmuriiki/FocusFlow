@@ -1,4 +1,5 @@
 import { ScrollViewStyleReset } from 'expo-router/html';
+import { StyleSheet } from 'react-native';
 import type { ReactNode } from 'react';
 
 // This file is web-only and used to configure the root HTML for every
@@ -6,6 +7,8 @@ import type { ReactNode } from 'react';
 // The contents of this function only run in Node.js environments and
 // do not have access to the DOM or browser APIs.
 export default function Root({ children }: { children: ReactNode }) {
+  const sheet = (StyleSheet as typeof StyleSheet & { getSheet?: () => { textContent: string } }).getSheet?.();
+
   return (
     <html lang="en">
       <head>
@@ -18,6 +21,8 @@ export default function Root({ children }: { children: ReactNode }) {
           However, body scrolling is often nice to have for mobile web. If you want to enable it, remove this line.
         */}
         <ScrollViewStyleReset />
+
+        {sheet?.textContent ? <style id="react-native-stylesheet" dangerouslySetInnerHTML={{ __html: sheet.textContent }} /> : null}
 
         <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} />
         {/* Add any additional <head> elements that you want globally available on web... */}
