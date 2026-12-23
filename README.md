@@ -35,7 +35,7 @@ The `eas.json` profiles provide a development client, preview APK, and productio
 
 ### Download the Android preview
 
-[Download FocusFlow for Android](releases/FocusFlow-preview.apk) (APK, 97 MB). Install it on an Android device that supports 32-bit or 64-bit ARM. The build checks for OTA updates on launch; the Profile screen also has a manual update check.
+[Download FocusFlow for Android](releases/FocusFlow-preview.apk) (APK, 49 MB · version 1.0.1 · build 2). Install it on an Android device that supports 32-bit or 64-bit ARM. The build checks for OTA updates on launch; the Profile screen also has a manual update check.
 
 Native integrations:
 - **Android Health Connect**: opt-in read access for steps, exercise, distance, active calories, sleep, and weight. Requires an Android development or production build; Expo Go is unsupported. See `/settings/health-connect` in the app.
